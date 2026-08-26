@@ -1,0 +1,43 @@
+{
+  "note": "Offices ranked by road distance from the permanent address in the Aadhaar record.",
+  "aarav": [
+    {
+      "name": "Pune, Sangamwadi",
+      "code": "MH-12",
+      "km": 3.2,
+      "address": "Sangamwadi Road, Pune"
+    },
+    {
+      "name": "Pimpri Chinchwad",
+      "code": "MH-14",
+      "km": 14.8,
+      "address": "Akurdi, Pimpri Chinchwad"
+    },
+    {
+      "name": "Baramati",
+      "code": "MH-42",
+      "km": 98.4,
+      "address": "MIDC Road, Baramati"
+    }
+  ],
+  "sushila": [
+    {
+      "name": "Nagpur East",
+      "code": "MH-49",
+      "km": 4.1,
+      "address": "Wardha Road, Nagpur"
+    },
+    {
+      "name": "Nagpur City",
+      "code": "MH-31",
+      "km": 9.6,
+      "address": "Civil Lines, Nagpur"
+    },
+    {
+      "name": "Wardha",
+      "code": "MH-32",
+      "km": 76.5,
+      "address": "Station Road, Wardha"
+    }
+  ]
+}

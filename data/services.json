@@ -1,0 +1,506 @@
+[
+  {
+    "id": "ll",
+    "group": 1,
+    "kind": "ll",
+    "minAge": 16,
+    "fee": 200,
+    "turnaround": "Same day",
+    "built": true,
+    "prerequisite": null,
+    "name": {
+      "en": "Learner's licence",
+      "hi": "लर्नर लाइसेंस"
+    },
+    "desc": {
+      "en": "Your first licence. Aadhaar verified, test taken at home or at the office.",
+      "hi": "आपका पहला लाइसेंस। आधार से सत्यापित।"
+    }
+  },
+  {
+    "id": "dl",
+    "group": 1,
+    "kind": "dl",
+    "minAge": 18,
+    "fee": 700,
+    "turnaround": "7 days",
+    "built": true,
+    "prerequisite": "holdsLL",
+    "name": {
+      "en": "Driving licence",
+      "hi": "ड्राइविंग लाइसेंस"
+    },
+    "desc": {
+      "en": "The permanent licence, after you have held a learner licence for 30 days.",
+      "hi": "लर्नर लाइसेंस के 30 दिन बाद स्थायी लाइसेंस।"
+    }
+  },
+  {
+    "id": "addclass",
+    "group": 1,
+    "kind": "dl",
+    "minAge": 18,
+    "fee": 500,
+    "turnaround": "7 days",
+    "built": true,
+    "prerequisite": "holdsDL",
+    "name": {
+      "en": "Add a vehicle class",
+      "hi": "नया वाहन वर्ग जोड़ें"
+    },
+    "desc": {
+      "en": "Put another category on the licence you already hold.",
+      "hi": "मौजूदा लाइसेंस में नई श्रेणी जोड़ें।"
+    }
+  },
+  {
+    "id": "renew",
+    "group": 1,
+    "kind": "renew",
+    "minAge": 18,
+    "fee": 400,
+    "turnaround": "15 days",
+    "built": true,
+    "prerequisite": "holdsDL",
+    "name": {
+      "en": "Renew my licence",
+      "hi": "लाइसेंस नवीनीकरण"
+    },
+    "desc": {
+      "en": "Extend a licence that is expiring or has recently expired.",
+      "hi": "समाप्त हो रहे लाइसेंस का नवीनीकरण।"
+    }
+  },
+  {
+    "id": "dupdl",
+    "group": 1,
+    "kind": "renew",
+    "minAge": 18,
+    "fee": 400,
+    "turnaround": "15 days",
+    "built": true,
+    "prerequisite": "holdsDL",
+    "name": {
+      "en": "Duplicate licence",
+      "hi": "डुप्लिकेट लाइसेंस"
+    },
+    "desc": {
+      "en": "A replacement card if yours was lost or damaged.",
+      "hi": "खोए या क्षतिग्रस्त कार्ड का प्रतिस्थापन।"
+    }
+  },
+  {
+    "id": "iddp",
+    "group": 1,
+    "kind": "stub",
+    "minAge": 18,
+    "fee": 1000,
+    "turnaround": "10 days",
+    "built": false,
+    "prerequisite": null,
+    "name": {
+      "en": "International driving permit",
+      "hi": "अंतरराष्ट्रीय ड्राइविंग परमिट"
+    },
+    "desc": {
+      "en": "A permit to drive abroad, valid for one year.",
+      "hi": "विदेश में गाड़ी चलाने का परमिट।"
+    }
+  },
+  {
+    "id": "rc",
+    "group": 2,
+    "kind": "rc",
+    "minAge": 18,
+    "fee": 500,
+    "turnaround": "21 days",
+    "built": true,
+    "prerequisite": null,
+    "name": {
+      "en": "Transfer a vehicle to a new owner",
+      "hi": "वाहन का स्वामित्व हस्तांतरण"
+    },
+    "desc": {
+      "en": "Both sides confirm with Aadhaar. No visit if the loan is closed.",
+      "hi": "दोनों पक्ष आधार से पुष्टि करते हैं।"
+    }
+  },
+  {
+    "id": "newreg",
+    "group": 2,
+    "kind": "stub",
+    "minAge": 18,
+    "fee": 1500,
+    "turnaround": "14 days",
+    "built": false,
+    "prerequisite": null,
+    "name": {
+      "en": "Register a new vehicle",
+      "hi": "नया वाहन पंजीकरण"
+    },
+    "desc": {
+      "en": "First registration of a vehicle bought from a dealer.",
+      "hi": "डीलर से खरीदे वाहन का पहला पंजीकरण।"
+    }
+  },
+  {
+    "id": "noc",
+    "group": 2,
+    "kind": "stub",
+    "minAge": 18,
+    "fee": 200,
+    "turnaround": "10 days",
+    "built": false,
+    "prerequisite": null,
+    "name": {
+      "en": "No objection certificate",
+      "hi": "अनापत्ति प्रमाण पत्र"
+    },
+    "desc": {
+      "en": "Needed before moving a vehicle to another state.",
+      "hi": "दूसरे राज्य में वाहन ले जाने के लिए।"
+    }
+  },
+  {
+    "id": "hypo",
+    "group": 2,
+    "kind": "stub",
+    "minAge": 18,
+    "fee": 300,
+    "turnaround": "7 days",
+    "built": false,
+    "prerequisite": null,
+    "name": {
+      "en": "Close a vehicle loan on the record",
+      "hi": "वाहन ऋण समाप्ति दर्ज करें"
+    },
+    "desc": {
+      "en": "Remove the financier from the registration certificate.",
+      "hi": "पंजीकरण से वित्तपोषक हटाएं।"
+    }
+  },
+  {
+    "id": "challan",
+    "group": 3,
+    "kind": "challan",
+    "minAge": 0,
+    "fee": 0,
+    "turnaround": "Instant",
+    "built": true,
+    "prerequisite": null,
+    "name": {
+      "en": "Pay a traffic fine",
+      "hi": "यातायात जुर्माना भुगतान"
+    },
+    "desc": {
+      "en": "Look up fines on a vehicle or a licence and pay them together.",
+      "hi": "वाहन या लाइसेंस पर जुर्माना देखें और भुगतान करें।"
+    }
+  },
+  {
+    "id": "roadtax",
+    "group": 3,
+    "kind": "stub",
+    "minAge": 18,
+    "fee": 0,
+    "turnaround": "Instant",
+    "built": false,
+    "prerequisite": null,
+    "name": {
+      "en": "Pay road tax",
+      "hi": "सड़क कर भुगतान"
+    },
+    "desc": {
+      "en": "Quarterly or lifetime tax on a registered vehicle.",
+      "hi": "पंजीकृत वाहन पर कर।"
+    }
+  },
+  {
+    "id": "feepay",
+    "group": 3,
+    "kind": "stub",
+    "minAge": 0,
+    "fee": 0,
+    "turnaround": "Instant",
+    "built": false,
+    "prerequisite": null,
+    "name": {
+      "en": "Pay a pending application fee",
+      "hi": "लंबित आवेदन शुल्क"
+    },
+    "desc": {
+      "en": "Settle a fee left unpaid on an application in progress.",
+      "hi": "चालू आवेदन का बकाया शुल्क।"
+    }
+  },
+  {
+    "id": "dupdl2",
+    "group": 4,
+    "kind": "renew",
+    "minAge": 18,
+    "fee": 400,
+    "turnaround": "15 days",
+    "built": true,
+    "prerequisite": "holdsDL",
+    "name": {
+      "en": "Duplicate driving licence",
+      "hi": "डुप्लिकेट ड्राइविंग लाइसेंस"
+    },
+    "desc": {
+      "en": "Replace a lost or damaged licence card.",
+      "hi": "खोया लाइसेंस बदलें।"
+    }
+  },
+  {
+    "id": "duprc",
+    "group": 4,
+    "kind": "stub",
+    "minAge": 18,
+    "fee": 500,
+    "turnaround": "21 days",
+    "built": false,
+    "prerequisite": null,
+    "name": {
+      "en": "Duplicate registration certificate",
+      "hi": "डुप्लिकेट पंजीकरण प्रमाण पत्र"
+    },
+    "desc": {
+      "en": "Replace a lost vehicle registration certificate.",
+      "hi": "खोया पंजीकरण प्रमाण पत्र बदलें।"
+    }
+  },
+  {
+    "id": "extract",
+    "group": 4,
+    "kind": "stub",
+    "minAge": 0,
+    "fee": 100,
+    "turnaround": "3 days",
+    "built": false,
+    "prerequisite": null,
+    "name": {
+      "en": "Certified extract of my record",
+      "hi": "प्रमाणित रिकॉर्ड विवरण"
+    },
+    "desc": {
+      "en": "An official copy of your licence or vehicle history.",
+      "hi": "आपके रिकॉर्ड की अधिकृत प्रति।"
+    }
+  },
+  {
+    "id": "addr",
+    "group": 5,
+    "kind": "renew",
+    "minAge": 18,
+    "fee": 400,
+    "turnaround": "15 days",
+    "built": true,
+    "prerequisite": "holdsDL",
+    "name": {
+      "en": "Change my address",
+      "hi": "पता बदलें"
+    },
+    "desc": {
+      "en": "Update the address on your licence from your Aadhaar record.",
+      "hi": "आधार से लाइसेंस का पता अपडेट करें।"
+    }
+  },
+  {
+    "id": "namechg",
+    "group": 5,
+    "kind": "stub",
+    "minAge": 18,
+    "fee": 400,
+    "turnaround": "21 days",
+    "built": false,
+    "prerequisite": null,
+    "name": {
+      "en": "Change my name",
+      "hi": "नाम बदलें"
+    },
+    "desc": {
+      "en": "After marriage, a gazette notification or a court order.",
+      "hi": "विवाह या न्यायालय आदेश के बाद।"
+    }
+  },
+  {
+    "id": "mobile",
+    "group": 5,
+    "kind": "stub",
+    "minAge": 0,
+    "fee": 0,
+    "turnaround": "Instant",
+    "built": false,
+    "prerequisite": null,
+    "name": {
+      "en": "Update my mobile number",
+      "hi": "मोबाइल नंबर अपडेट करें"
+    },
+    "desc": {
+      "en": "The number that receives every message about your applications.",
+      "hi": "आवेदन संदेशों के लिए नंबर।"
+    }
+  },
+  {
+    "id": "permit",
+    "group": 6,
+    "kind": "stub",
+    "minAge": 20,
+    "fee": 2500,
+    "turnaround": "30 days",
+    "built": false,
+    "prerequisite": null,
+    "name": {
+      "en": "Goods or passenger permit",
+      "hi": "माल या यात्री परमिट"
+    },
+    "desc": {
+      "en": "State and national permits for commercial vehicles.",
+      "hi": "व्यावसायिक वाहनों के परमिट।"
+    }
+  },
+  {
+    "id": "fitness",
+    "group": 6,
+    "kind": "stub",
+    "minAge": 18,
+    "fee": 600,
+    "turnaround": "7 days",
+    "built": false,
+    "prerequisite": null,
+    "name": {
+      "en": "Fitness certificate",
+      "hi": "फिटनेस प्रमाण पत्र"
+    },
+    "desc": {
+      "en": "The periodic inspection every commercial vehicle needs.",
+      "hi": "व्यावसायिक वाहन की जांच।"
+    }
+  },
+  {
+    "id": "transp",
+    "group": 6,
+    "kind": "stub",
+    "minAge": 20,
+    "fee": 700,
+    "turnaround": "15 days",
+    "built": false,
+    "prerequisite": null,
+    "name": {
+      "en": "Transport endorsement on my licence",
+      "hi": "परिवहन अनुमोदन"
+    },
+    "desc": {
+      "en": "Adds heavy or passenger categories to a driving licence.",
+      "hi": "भारी या यात्री श्रेणी जोड़ें।"
+    }
+  },
+  {
+    "id": "badge",
+    "group": 6,
+    "kind": "stub",
+    "minAge": 20,
+    "fee": 200,
+    "turnaround": "10 days",
+    "built": false,
+    "prerequisite": null,
+    "name": {
+      "en": "Conductor licence or driver badge",
+      "hi": "कंडक्टर लाइसेंस या बैज"
+    },
+    "desc": {
+      "en": "Required to work on a public service vehicle.",
+      "hi": "सार्वजनिक वाहन पर काम के लिए।"
+    }
+  },
+  {
+    "id": "fancy",
+    "group": 7,
+    "kind": "fancy",
+    "minAge": 18,
+    "fee": 1000,
+    "turnaround": "3 days",
+    "built": true,
+    "prerequisite": null,
+    "name": {
+      "en": "Reserve a choice number",
+      "hi": "पसंदीदा नंबर आरक्षित करें"
+    },
+    "desc": {
+      "en": "See what is free in the current series and reserve it before you buy the vehicle.",
+      "hi": "वर्तमान श्रृंखला में उपलब्ध नंबर देखें।"
+    }
+  },
+  {
+    "id": "retain",
+    "group": 7,
+    "kind": "stub",
+    "minAge": 18,
+    "fee": 1000,
+    "turnaround": "7 days",
+    "built": false,
+    "prerequisite": null,
+    "name": {
+      "en": "Carry my number to a new vehicle",
+      "hi": "पुराना नंबर नए वाहन पर"
+    },
+    "desc": {
+      "en": "Keep a registration number when you change vehicles.",
+      "hi": "वाहन बदलने पर नंबर रखें।"
+    }
+  },
+  {
+    "id": "grievance",
+    "group": 8,
+    "kind": "stub",
+    "minAge": 0,
+    "fee": 0,
+    "turnaround": "15 days",
+    "built": false,
+    "prerequisite": null,
+    "name": {
+      "en": "Report a mistake on my record",
+      "hi": "रिकॉर्ड में गलती की सूचना"
+    },
+    "desc": {
+      "en": "A wrong date of birth, a wrong address, a licence that is not yours.",
+      "hi": "गलत जन्मतिथि या पता।"
+    }
+  },
+  {
+    "id": "appeal",
+    "group": 8,
+    "kind": "stub",
+    "minAge": 0,
+    "fee": 0,
+    "turnaround": "30 days",
+    "built": false,
+    "prerequisite": null,
+    "name": {
+      "en": "Appeal against a fine",
+      "hi": "जुर्माने के विरुद्ध अपील"
+    },
+    "desc": {
+      "en": "Contest a challan you believe was issued wrongly.",
+      "hi": "गलत चालान को चुनौती दें।"
+    }
+  },
+  {
+    "id": "complaint",
+    "group": 8,
+    "kind": "stub",
+    "minAge": 0,
+    "fee": 0,
+    "turnaround": "21 days",
+    "built": false,
+    "prerequisite": null,
+    "name": {
+      "en": "Complain about an office or an agent",
+      "hi": "कार्यालय या एजेंट की शिकायत"
+    },
+    "desc": {
+      "en": "Report a demand for money or a refusal to accept a valid application.",
+      "hi": "रिश्वत या आवेदन अस्वीकृति की शिकायत।"
+    }
+  }
+]

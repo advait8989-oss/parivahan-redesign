@@ -1,0 +1,21 @@
+{
+  "note": "Only MH 31 BQ 4417 has notices. Any other number returns the empty state.",
+  "MH31BQ4417": [
+    {
+      "id": "c1",
+      "offence": "Parking in a no parking zone",
+      "place": "Sitabuldi, Nagpur",
+      "at": "2026-08-02T16:12:00+05:30",
+      "evidence": "Photograph on record, camera NG-114",
+      "amount": 500
+    },
+    {
+      "id": "c2",
+      "offence": "Crossing on a red signal",
+      "place": "Wardha Road junction, Nagpur",
+      "at": "2026-07-11T20:47:00+05:30",
+      "evidence": "Photograph on record, camera NG-042",
+      "amount": 1000
+    }
+  ]
+}

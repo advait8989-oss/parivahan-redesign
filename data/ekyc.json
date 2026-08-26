@@ -1,0 +1,45 @@
+{
+  "note": "Simulated eKYC. Any six digit password verifies. Returns a fixed record per persona.",
+  "personas": {
+    "aarav": {
+      "name": "Aarav Kulkarni",
+      "dob": "2009-03-12",
+      "gender": "Male",
+      "address": "12 Shivaji Nagar, Pune, Maharashtra 411005",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "mobile": "+91 98xxxxx210",
+      "aadhaar": "xxxx xxxx 4821",
+      "guardian": "Meera Kulkarni",
+      "holdsLL": false,
+      "holdsDL": false,
+      "licence": null,
+      "licenceExpiry": null,
+      "vehicles": []
+    },
+    "sushila": {
+      "name": "Sushila Deshpande",
+      "dob": "1964-07-04",
+      "gender": "Female",
+      "address": "7 Ramdaspeth, Nagpur, Maharashtra 440010",
+      "city": "Nagpur",
+      "state": "Maharashtra",
+      "mobile": "+91 94xxxxx117",
+      "aadhaar": "xxxx xxxx 3390",
+      "guardian": null,
+      "holdsLL": true,
+      "holdsDL": true,
+      "licence": "MH-31 20040012345",
+      "licenceExpiry": "2026-09-30",
+      "vehicles": [
+        {
+          "no": "MH 31 BQ 4417",
+          "model": "Maruti Alto 800",
+          "year": 2014,
+          "insuranceTo": "2027-01-14",
+          "loan": "closed"
+        }
+      ]
+    }
+  }
+}

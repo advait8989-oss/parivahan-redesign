@@ -1,0 +1,43 @@
+[
+  {
+    "rule": "ll-mc50",
+    "minAge": 16,
+    "applies": "Learner licence, 50cc two wheeler without gear"
+  },
+  {
+    "rule": "ll-standard",
+    "minAge": 18,
+    "applies": "Learner licence, motorcycle with gear or light motor vehicle"
+  },
+  {
+    "rule": "transport",
+    "minAge": 20,
+    "applies": "Transport vehicle class and commercial permits"
+  },
+  {
+    "rule": "dl-after-ll",
+    "minAge": 18,
+    "prerequisite": "Learner licence held 30 days, applied within 180 days",
+    "applies": "Permanent driving licence"
+  },
+  {
+    "rule": "holds-dl",
+    "prerequisite": "A driving licence on record",
+    "applies": "Renewal, duplicate, address change, added class"
+  },
+  {
+    "rule": "renew-term",
+    "condition": "age >= 50",
+    "effect": "Renewal term is 5 years rather than 10"
+  },
+  {
+    "rule": "guardian",
+    "condition": "age < 18",
+    "effect": "Guardian consent required, confirmed through Aadhaar"
+  },
+  {
+    "rule": "medical",
+    "condition": "age >= 65",
+    "effect": "Medical certificate required at renewal, not modelled in the prototype"
+  }
+]

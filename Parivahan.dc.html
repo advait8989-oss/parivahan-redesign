@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parivahan | Redesign concept</title>
+<link rel="stylesheet" href="_ds/classical-5f4d281c-9948-4f1b-90bb-0c36c16c02d6/styles.css">
+<script src="_ds/classical-5f4d281c-9948-4f1b-90bb-0c36c16c02d6/_ds_bundle.js"></script>
+<script src="./image-slot.js"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&amp;display=swap">
+<style>
+body { margin: 0; background: var(--color-bg); }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+</style>
+</helmet>
+<div ref="{{ rootRef }}" style="min-height:100vh;background:var(--color-bg);color:var(--color-text);font-size:16px;line-height:1.6">
+
+  <div style="background:var(--color-neutral-900);color:var(--color-neutral-200);font-size:11.5px;letter-spacing:.04em">
+    <div style="max-width:1180px;margin:0 auto;padding:6px var(--space-6);display:flex;align-items:center;gap:var(--space-4)">
+      <span data-i18n="top.gov">Concept prototype submitted to Build What Moves India. Not an official Government of India service.</span>
+      <span style="margin-left:auto;display:flex;align-items:center;gap:var(--space-3)">
+        <span data-i18n="top.size">Text size</span>
+        <span onClick="{{ zoomDown }}" style="cursor:pointer;padding:0 5px;border:1px solid var(--color-neutral-700);border-radius:2px">A-</span>
+        <span onClick="{{ zoomReset }}" style="cursor:pointer;padding:0 5px;border:1px solid var(--color-neutral-700);border-radius:2px">A</span>
+        <span onClick="{{ zoomUp }}" style="cursor:pointer;padding:0 5px;border:1px solid var(--color-neutral-700);border-radius:2px">A+</span>
+        <span style="width:1px;height:12px;background:var(--color-neutral-700)"></span>
+        <span onClick="{{ setEn }}" style="cursor:pointer">English</span>
+        <span onClick="{{ setHi }}" style="cursor:pointer">हिंदी</span>
+      </span>
+    </div>
+  </div>
+
+  <header style="background:var(--color-bg);border-bottom:1px solid var(--color-divider)">
+    <div style="max-width:1180px;margin:0 auto;padding:var(--space-4) var(--space-6);display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4)">
+      <div onClick="{{ goHome }}" style="display:flex;align-items:center;gap:var(--space-3);cursor:pointer;margin-right:auto">
+        <span style="width:44px;height:44px;flex:none;border:1px solid var(--color-accent-600);border-radius:2px;display:grid;place-items:center;font-family:var(--font-heading);font-size:21px;color:var(--color-accent-700)">प</span>
+        <span>
+          <span style="display:block;font-family:var(--font-heading);font-size:27px;line-height:1.05;letter-spacing:-.01em">Parivahan</span>
+          <span style="display:block;font-size:11.5px;letter-spacing:.05em;color:color-mix(in srgb,var(--color-text) 55%,transparent)" data-i18n="brand.sub">Ministry of Road Transport and Highways</span>
+        </span>
+      </div>
+      <div style="display:flex;align-items:center;gap:var(--space-3)">
+        <button class="btn btn-secondary" onClick="{{ goDash }}" style="font-size:13px" data-i18n="nav.mine">My Parivahan</button>
+        <button class="btn btn-primary" onClick="{{ goHome }}" style="font-size:13px" data-i18n="nav.apply">Apply for a service</button>
+      </div>
+    </div>
+    <div style="border-top:1px solid var(--color-divider);background:var(--color-surface)">
+      <div style="max-width:1180px;margin:0 auto;padding:0 var(--space-6);display:flex;flex-wrap:wrap;gap:var(--space-6);font-size:13px">
+        <span onClick="{{ goHome }}" style="cursor:pointer;padding:10px 0;border-bottom:2px solid transparent" data-i18n="nav.services">All services</span>
+        <span onClick="{{ goDash }}" style="cursor:pointer;padding:10px 0" data-i18n="nav.status">Track an application</span>
+        <span onClick="{{ goLocker }}" style="cursor:pointer;padding:10px 0" data-i18n="nav.docs">My documents</span>
+        <span onClick="{{ goLimits }}" style="cursor:pointer;padding:10px 0" data-i18n="nav.limits">What is not built</span>
+        <span onClick="{{ goAbout }}" style="cursor:pointer;padding:10px 0" data-i18n="nav.about">How this was built</span>
+      </div>
+    </div>
+  </header>
+
+  <div style="background:var(--color-accent-100);border-bottom:1px solid var(--color-accent-300)">
+    <div style="max-width:1180px;margin:0 auto;padding:7px var(--space-6);display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3);font-size:12px;color:var(--color-accent-800)">
+      <span style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--color-accent-600);border-radius:2px;padding:1px 6px;flex:none" data-i18n="demo.tag">Demo</span>
+      <span data-i18n="demo.as">Signed in as a sample citizen. Switch to see how the same portal behaves for a different person.</span>
+      <span style="margin-left:auto;display:flex;align-items:center;gap:var(--space-2)">
+        <span onClick="{{ setAarav }}" style="cursor:pointer;text-decoration:underline;text-underline-offset:3px">Aarav Kulkarni, 17</span>
+        <span>/</span>
+        <span onClick="{{ setSushila }}" style="cursor:pointer;text-decoration:underline;text-underline-offset:3px">Sushila Deshpande, 62</span>
+      </span>
+    </div>
+  </div>
+
+  <div style="border-bottom:1px solid var(--color-divider)">
+    <div style="max-width:1180px;margin:0 auto;padding:8px var(--space-6);font-size:12px;color:color-mix(in srgb,var(--color-text) 60%,transparent);font-variant-numeric:tabular-nums">{{ crumb }}</div>
+  </div>
+
+  <main ref="{{ mainRef }}" style="min-height:60vh">
+
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+    <section data-screen-label="Home" style="max-width:1180px;margin:0 auto;padding:var(--space-8) var(--space-6) 80px">
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--space-8);align-items:start;padding-bottom:var(--space-8);border-bottom:1px solid var(--color-divider)">
+        <div>
+          <p style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent-700);margin:0 0 var(--space-3)" data-i18n="home.kicker">Citizen services</p>
+          <h1 style="font-size:50px;font-weight:400;line-height:1.06;margin:0 0 var(--space-4);letter-spacing:-.02em" data-i18n="home.h1">What do you need to do today?</h1>
+          <p style="font-size:17.5px;line-height:1.65;max-width:56ch;margin:0 0 var(--space-4);color:color-mix(in srgb,var(--color-text) 74%,transparent)" data-i18n="home.lede">Services are grouped by what you came here for, not by the department that runs them. Enter your date of birth once and the list narrows to what you are actually eligible to apply for today.</p>
+          <div style="display:flex;gap:var(--space-4);font-size:13px;color:color-mix(in srgb,var(--color-text) 60%,transparent)">
+            <span data-i18n="home.stat1">28 services</span>
+            <span>·</span>
+            <span data-i18n="home.stat2">8 groups</span>
+            <span>·</span>
+            <span data-i18n="home.stat3">4 screens to finish an application</span>
+          </div>
+        </div>
+        <div style="border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:var(--space-4)">
+          <p style="margin:0 0 var(--space-3);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent-700)" data-i18n="home.filterTitle">Show what I am eligible for</p>
+          <div class="field" style="margin-bottom:var(--space-3)">
+            <label data-i18n="home.dobLabel">Date of birth</label>
+            <input class="input" type="date" value="{{ dob }}" onChange="{{ setDob }}" style="font-size:15px">
+          </div>
+          <p style="margin:0;font-size:13.5px;line-height:1.5;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--color-text) 70%,transparent)">{{ filterSummary }}</p>
+        </div>
+      </div>
+
+      <figure style="margin:var(--space-6) 0 0">
+        <div class="plate" style="height:300px"><image-slot id="pv-banner" shape="rect" fit="cover" placeholder="Drop the banner photograph here: an RTO counter, a driving test track, or a road"></image-slot></div>
+        <figcaption style="font-size:11.5px;letter-spacing:.04em;margin-top:6px">Photograph placeholder. Drop a real image to replace it.</figcaption>
+      </figure>
+
+      <div style="padding:var(--space-6) 0;border-bottom:1px solid var(--color-divider)">
+        <label class="field" style="display:block">
+          <input class="input" type="text" value="{{ query }}" onChange="{{ setQuery }}" placeholder="Search for a service, a form number or a problem" style="font-size:17px;min-height:54px;padding:0 var(--space-4);border-color:color-mix(in srgb,var(--color-text) 32%,transparent)">
+        </label>
+      </div>
+
+      <sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}">
+      <div style="padding-top:var(--space-4)">
+        <p style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 50%,transparent);margin:0 0 var(--space-2)">{{ resultCount }}</p>
+        <sc-for list="{{ results }}" as="s" hint-placeholder-count="4">
+          <sc-if value="{{ s.eligible }}" hint-placeholder-val="{{ true }}">
+          <div onClick="{{ s.open }}" style="display:grid;grid-template-columns:1fr auto auto 20px;gap:var(--space-4);align-items:center;padding:var(--space-3) 0;border-top:1px solid var(--color-divider);cursor:pointer">
+            <span style="font-family:var(--font-heading);font-size:20px">{{ s.name }}</span>
+            <span style="font-size:12px;color:color-mix(in srgb,var(--color-text) 50%,transparent)">{{ s.groupName }}</span>
+            <span style="font-size:13px;font-variant-numeric:tabular-nums;min-width:76px;text-align:right">{{ s.feeLabel }}</span>
+            <span style="color:var(--color-accent);text-align:right">›</span>
+          </div>
+          </sc-if>
+          <sc-if value="{{ s.locked }}" hint-placeholder-val="{{ false }}">
+          <div style="display:grid;grid-template-columns:1fr auto;gap:var(--space-4);align-items:center;padding:var(--space-3) 0;border-top:1px solid var(--color-divider)">
+            <span style="font-family:var(--font-heading);font-size:20px;opacity:.45">{{ s.name }}</span>
+            <span class="tag tag-neutral" style="font-variant-numeric:tabular-nums">{{ s.lockNote }}</span>
+          </div>
+          </sc-if>
+        </sc-for>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ noQuery }}" hint-placeholder-val="{{ true }}">
+      <div style="padding-top:var(--space-6)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:var(--space-4)">
+          <h2 style="font-size:13px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;margin:0;font-family:var(--font-body)" data-i18n="home.groups">Choose the sentence that fits you</h2>
+          <span style="font-size:12px;color:color-mix(in srgb,var(--color-text) 50%,transparent);font-variant-numeric:tabular-nums">{{ catalogueLine }}</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,232px),1fr));border-top:1px solid var(--color-divider);border-left:1px solid var(--color-divider)">
+          <sc-for list="{{ groups }}" as="g" hint-placeholder-count="8">
+            <div onClick="{{ g.open }}" style="cursor:pointer;padding:var(--space-4);border-right:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider);min-height:190px;display:flex;flex-direction:column;gap:var(--space-2)">
+              <span style="font-size:11px;letter-spacing:.1em;color:var(--color-accent);font-variant-numeric:tabular-nums">{{ g.num }}</span>
+              <span style="font-family:var(--font-heading);font-size:23px;line-height:1.18">{{ g.title }}</span>
+              <span style="font-size:13px;line-height:1.5;color:color-mix(in srgb,var(--color-text) 62%,transparent);flex:1">{{ g.sub }}</span>
+              <span style="font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 48%,transparent);font-variant-numeric:tabular-nums">{{ g.meta }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ hasOpenApps }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:var(--space-6);border:1px solid var(--color-accent-300);border-radius:var(--radius-md);padding:var(--space-4);display:flex;align-items:center;gap:var(--space-4)">
+        <div style="flex:1">
+          <p style="margin:0 0 3px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent-700)" data-i18n="home.pending">Waiting on you</p>
+          <p style="margin:0;font-size:16px">{{ pendingLine }}</p>
+        </div>
+        <button class="btn btn-primary" onClick="{{ goDash }}" data-i18n="home.pendingCta">Open My Parivahan</button>
+      </div>
+      </sc-if>
+
+      <div style="margin-top:80px;border-top:1px solid var(--color-divider);padding-top:var(--space-6);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:var(--space-6)">
+        <div>
+          <p style="font-size:11px;letter-spacing:.12em;color:var(--color-accent-700);margin:0 0 var(--space-2);font-variant-numeric:tabular-nums">01</p>
+          <h4 style="font-size:18px;margin:0 0 6px" data-i18n="pillar.1t">Grouped by intent</h4>
+          <p style="font-size:13.5px;margin:0;color:color-mix(in srgb,var(--color-text) 65%,transparent)" data-i18n="pillar.1b">Eight sentences in a citizen's words replace the split between Sarathi and Vahan.</p>
+        </div>
+        <div>
+          <p style="font-size:11px;letter-spacing:.12em;color:var(--color-accent-700);margin:0 0 var(--space-2);font-variant-numeric:tabular-nums">02</p>
+          <h4 style="font-size:18px;margin:0 0 6px" data-i18n="pillar.2t">Filtered by age</h4>
+          <p style="font-size:13.5px;margin:0;color:color-mix(in srgb,var(--color-text) 65%,transparent)" data-i18n="pillar.2b">One date of birth reshapes the catalogue. Locked services stay visible with the date they open.</p>
+        </div>
+        <div>
+          <p style="font-size:11px;letter-spacing:.12em;color:var(--color-accent-700);margin:0 0 var(--space-2);font-variant-numeric:tabular-nums">03</p>
+          <h4 style="font-size:18px;margin:0 0 6px" data-i18n="pillar.3t">Aadhaar carried further</h4>
+          <p style="font-size:13.5px;margin:0;color:color-mix(in srgb,var(--color-text) 65%,transparent)" data-i18n="pillar.3b">Name, date of birth, address and photograph come back verified. Three uploads disappear with them.</p>
+        </div>
+        <div>
+          <p style="font-size:11px;letter-spacing:.12em;color:var(--color-accent-700);margin:0 0 var(--space-2);font-variant-numeric:tabular-nums">04</p>
+          <h4 style="font-size:18px;margin:0 0 6px" data-i18n="pillar.4t">Slot before payment</h4>
+          <p style="font-size:13.5px;margin:0;color:color-mix(in srgb,var(--color-text) 65%,transparent)" data-i18n="pillar.4b">You see the nearest office and a real appointment time before any money is asked for.</p>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ isGroup }}" hint-placeholder-val="{{ false }}">
+    <section data-screen-label="Service group" style="max-width:1000px;margin:0 auto;padding:var(--space-8) var(--space-6) 80px">
+      <p style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent-700);margin:0 0 var(--space-2);font-variant-numeric:tabular-nums">{{ group.num }}</p>
+      <h1 style="font-size:42px;font-weight:400;margin:0 0 var(--space-3);letter-spacing:-.02em">{{ group.title }}</h1>
+      <p style="font-size:17px;max-width:62ch;margin:0 0 var(--space-6);color:color-mix(in srgb,var(--color-text) 72%,transparent)">{{ group.sub }}</p>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--color-divider);padding-bottom:var(--space-2)">
+        <span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 50%,transparent)" data-i18n="group.services">Services in this group</span>
+        <span style="font-size:12px;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--color-text) 50%,transparent)">{{ group.meta }}</span>
+      </div>
+      <sc-for list="{{ group.services }}" as="s" hint-placeholder-count="5">
+        <sc-if value="{{ s.eligible }}" hint-placeholder-val="{{ true }}">
+        <div onClick="{{ s.open }}" style="display:grid;grid-template-columns:minmax(0,1fr) 92px 108px 20px;align-items:center;gap:var(--space-4);padding:var(--space-4) 0;border-bottom:1px solid var(--color-divider);cursor:pointer">
+          <div>
+            <p style="font-family:var(--font-heading);font-size:22px;margin:0 0 3px">{{ s.name }}</p>
+            <p style="font-size:14px;margin:0;color:color-mix(in srgb,var(--color-text) 62%,transparent)">{{ s.desc }}</p>
+            <p style="font-size:12px;margin:5px 0 0;color:var(--color-accent-700)">{{ s.note }}</p>
+          </div>
+          <span style="font-size:14px;font-variant-numeric:tabular-nums;text-align:right">{{ s.feeLabel }}</span>
+          <span style="font-size:12.5px;text-align:right;color:color-mix(in srgb,var(--color-text) 55%,transparent)">{{ s.time }}</span>
+          <span style="color:var(--color-accent);text-align:right;font-size:18px">›</span>
+        </div>
+        </sc-if>
+        <sc-if value="{{ s.locked }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:1fr auto;align-items:center;gap:var(--space-4);padding:var(--space-4) 0;border-bottom:1px solid var(--color-divider)">
+          <div style="opacity:.44">
+            <p style="font-family:var(--font-heading);font-size:22px;margin:0 0 3px">{{ s.name }}</p>
+            <p style="font-size:14px;margin:0">{{ s.desc }}</p>
+          </div>
+          <span class="tag tag-neutral" style="font-variant-numeric:tabular-nums">{{ s.lockNote }}</span>
+        </div>
+        </sc-if>
+      </sc-for>
+      <button class="btn btn-secondary" onClick="{{ goHome }}" style="margin-top:var(--space-6)" data-i18n="back.all">Back to all services</button>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ isFlow }}" hint-placeholder-val="{{ false }}">
+    <section data-screen-label="Application" style="max-width:1060px;margin:0 auto;padding:var(--space-6) var(--space-6) 80px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:var(--space-3)">
+        <h1 style="font-size:34px;font-weight:400;margin:0;letter-spacing:-.015em">{{ flowService }}</h1>
+        <span style="font-size:12px;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--color-text) 55%,transparent)">{{ flowRef }}</span>
+      </div>
+      <div style="display:flex;border-top:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider);margin-bottom:var(--space-8)">
+        <sc-for list="{{ rail }}" as="r" hint-placeholder-count="4">
+          <sc-if value="{{ r.cur }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1;display:flex;align-items:baseline;gap:9px;padding:var(--space-3) var(--space-3) var(--space-3) 0;box-shadow:inset 0 -2px 0 var(--color-accent)">
+            <span style="font-size:11px;font-variant-numeric:tabular-nums;color:var(--color-accent)">{{ r.n }}</span>
+            <span style="font-size:14.5px;font-family:var(--font-heading);font-weight:600">{{ r.label }}</span>
+          </div>
+          </sc-if>
+          <sc-if value="{{ r.other }}" hint-placeholder-val="{{ true }}">
+          <div style="flex:1;display:flex;align-items:baseline;gap:9px;padding:var(--space-3) var(--space-3) var(--space-3) 0;opacity:.4">
+            <span style="font-size:11px;font-variant-numeric:tabular-nums">{{ r.n }}</span>
+            <span style="font-size:14.5px">{{ r.label }}</span>
+          </div>
+          </sc-if>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{ st1 }}" hint-placeholder-val="{{ true }}">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--space-8);align-items:start">
+        <div>
+          <h2 style="font-size:26px;font-weight:400;margin:0 0 var(--space-3)">{{ intro.h }}</h2>
+          <p style="font-size:16.5px;line-height:1.7;margin:0 0 var(--space-6);color:color-mix(in srgb,var(--color-text) 76%,transparent)">{{ intro.body }}</p>
+          <p style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 55%,transparent);margin:0 0 var(--space-2);padding-bottom:var(--space-2);border-bottom:1px solid var(--color-divider)" data-i18n="intro.needTitle">What you need before you start</p>
+          <sc-for list="{{ intro.needs }}" as="n" hint-placeholder-count="3">
+            <div style="display:grid;grid-template-columns:20px 1fr;gap:var(--space-3);padding:var(--space-3) 0;border-bottom:1px solid var(--color-divider)">
+              <span style="color:var(--color-accent);font-size:15px">{{ n.mark }}</span>
+              <span>
+                <span style="display:block;font-size:15.5px">{{ n.t }}</span>
+                <span style="display:block;font-size:13px;color:color-mix(in srgb,var(--color-text) 58%,transparent)">{{ n.s }}</span>
+              </span>
+            </div>
+          </sc-for>
+          <p style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 55%,transparent);margin:var(--space-6) 0 var(--space-2);padding-bottom:var(--space-2);border-bottom:1px solid var(--color-divider)" data-i18n="intro.gone">No longer asked for</p>
+          <p style="font-size:15px;margin:var(--space-2) 0 0;color:color-mix(in srgb,var(--color-text) 70%,transparent)">{{ intro.gone }}</p>
+          <button class="btn btn-primary" onClick="{{ next }}" style="margin-top:var(--space-8);font-size:15px;padding:11px 22px">{{ intro.cta }}</button>
+        </div>
+        <aside style="border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:var(--space-4)">
+          <p style="margin:0 0 var(--space-3);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent-700)" data-i18n="intro.summary">At a glance</p>
+          <sc-for list="{{ intro.facts }}" as="f" hint-placeholder-count="4">
+            <div style="display:flex;justify-content:space-between;gap:var(--space-3);padding:9px 0;border-top:1px solid var(--color-divider);font-size:14px">
+              <span style="color:color-mix(in srgb,var(--color-text) 60%,transparent)">{{ f.k }}</span>
+              <span style="font-variant-numeric:tabular-nums;text-align:right">{{ f.v }}</span>
+            </div>
+          </sc-for>
+        </aside>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ st2ekyc }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:680px">
+        <sc-if value="{{ eIdle }}" hint-placeholder-val="{{ true }}">
+        <div>
+          <h2 style="font-size:26px;font-weight:400;margin:0 0 var(--space-3)">{{ ekyc.h }}</h2>
+          <p style="font-size:16.5px;line-height:1.7;margin:0 0 var(--space-6);color:color-mix(in srgb,var(--color-text) 76%,transparent)">{{ ekyc.body }}</p>
+          <div class="field" style="max-width:320px;margin-bottom:var(--space-4)">
+            <label data-i18n="ekyc.aadhaar">Aadhaar number</label>
+            <input class="input" type="text" value="{{ aadhaarShown }}" readonly="" style="font-size:17px;letter-spacing:.08em;font-variant-numeric:tabular-nums">
+          </div>
+          <label class="radio" style="align-items:flex-start;gap:11px;margin-bottom:var(--space-6);max-width:600px">
+            <input type="checkbox" checked="{{ consent }}" onChange="{{ toggleConsent }}" style="position:absolute;opacity:0;width:0;height:0">
+            <span class="dot" style="border-radius:2px;margin-top:3px"></span>
+            <span style="font-size:14.5px;line-height:1.6" data-i18n="ekyc.consent">I allow the transport department to read my name, date of birth, address, gender and photograph from my Aadhaar record for this application only.</span>
+          </label>
+          <div style="display:flex;gap:var(--space-3);align-items:center">
+            <button class="btn btn-primary" onClick="{{ sendOtp }}" disabled="{{ otpDisabled }}" style="font-size:15px;padding:11px 22px" data-i18n="ekyc.send">Send one time password</button>
+            <span style="font-size:13px;color:color-mix(in srgb,var(--color-text) 55%,transparent)">{{ ekyc.mobileNote }}</span>
+          </div>
+        </div>
+        </sc-if>
+        <sc-if value="{{ eOtp }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <h2 style="font-size:26px;font-weight:400;margin:0 0 var(--space-3)" data-i18n="otp.h">Enter the six digits we sent you</h2>
+          <p style="font-size:16.5px;margin:0 0 var(--space-6);color:color-mix(in srgb,var(--color-text) 76%,transparent)">{{ ekyc.mobileNote }}</p>
+          <div class="field" style="max-width:260px;margin-bottom:var(--space-4)">
+            <label data-i18n="otp.label">One time password</label>
+            <input class="input" type="text" value="{{ otp }}" onChange="{{ setOtp }}" placeholder="123456" style="font-size:24px;letter-spacing:.4em;min-height:52px;font-variant-numeric:tabular-nums">
+          </div>
+          <p style="font-size:13px;color:var(--color-accent-700);margin:0 0 var(--space-6)" data-i18n="otp.hint">Demonstration only. Any six digits will verify.</p>
+          <div style="display:flex;gap:var(--space-3)">
+            <button class="btn btn-primary" onClick="{{ verifyOtp }}" disabled="{{ verifyDisabled }}" style="font-size:15px;padding:11px 22px" data-i18n="otp.verify">Verify</button>
+            <button class="btn btn-secondary" onClick="{{ resendOtp }}" data-i18n="otp.resend">Send it again</button>
+          </div>
+        </div>
+        </sc-if>
+        <sc-if value="{{ eDone }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:760px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:var(--space-4)">
+            <span style="width:22px;height:22px;border-radius:50%;border:1px solid var(--color-accent-600);color:var(--color-accent-700);display:grid;place-items:center;font-size:12px">✓</span>
+            <h2 style="font-size:26px;font-weight:400;margin:0" data-i18n="done.h">Verified. Nothing here needs typing.</h2>
+          </div>
+          <div style="display:flex;gap:var(--space-6);align-items:flex-start;margin-bottom:var(--space-6);flex-wrap:wrap">
+            <figure style="margin:0;flex:none">
+              <div class="plate" style="width:132px;height:168px"><image-slot id="pv-portrait" shape="rect" fit="cover" placeholder="Drop a passport style portrait"></image-slot></div>
+              <figcaption style="font-size:11px;margin-top:5px">Returned from Aadhaar</figcaption>
+            </figure>
+            <p style="font-size:16px;line-height:1.7;margin:0;flex:1 1 320px;color:color-mix(in srgb,var(--color-text) 76%,transparent)" data-i18n="done.body">These details came back from your Aadhaar record. If something is wrong, correct it in Aadhaar first, because the licence must match.</p>
+          </div>
+          <table class="table" style="margin-bottom:var(--space-6)">
+            <tbody>
+              <sc-for list="{{ kycRows }}" as="r" hint-placeholder-count="5">
+                <tr>
+                  <th style="width:190px;vertical-align:top">{{ r.k }}</th>
+                  <td style="font-size:15.5px">{{ r.v }}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+          <div style="border:1px solid var(--color-accent-300);border-radius:var(--radius-md);padding:var(--space-4);margin-bottom:var(--space-6)">
+            <p style="margin:0 0 var(--space-2);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent-700)" data-i18n="done.noUpload">Three uploads removed</p>
+            <p style="margin:0;font-size:15px;line-height:1.7" data-i18n="done.noUploadBody">Identity proof, address proof and age proof are all satisfied by the record above. The old portal asked you to scan and upload each one.</p>
+          </div>
+          <button class="btn btn-primary" onClick="{{ next }}" style="font-size:15px;padding:11px 22px">{{ ekyc.cta }}</button>
+        </div>
+        </sc-if>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ st2challan }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:680px">
+        <h2 style="font-size:26px;font-weight:400;margin:0 0 var(--space-3)" data-i18n="ch.h">Which vehicle or licence?</h2>
+        <p style="font-size:16.5px;line-height:1.7;margin:0 0 var(--space-6);color:color-mix(in srgb,var(--color-text) 76%,transparent)" data-i18n="ch.body">You do not need to sign in to look up a fine. Enter the registration number and we will show everything outstanding against it.</p>
+        <div class="field" style="max-width:330px;margin-bottom:var(--space-4)">
+          <label data-i18n="ch.label">Registration number</label>
+          <input class="input" type="text" value="{{ chVehicle }}" onChange="{{ setChVehicle }}" placeholder="MH 31 BQ 4417" style="font-size:19px;letter-spacing:.06em;min-height:48px;text-transform:uppercase">
+        </div>
+        <sc-if value="{{ chHint }}" hint-placeholder-val="{{ false }}">
+        <p style="font-size:13.5px;color:var(--color-accent-700);margin:0 0 var(--space-4)">{{ chHintText }}</p>
+        </sc-if>
+        <button class="btn btn-primary" onClick="{{ findChallans }}" disabled="{{ chDisabled }}" style="font-size:15px;padding:11px 22px" data-i18n="ch.find">Find fines</button>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ st3slot }}" hint-placeholder-val="{{ false }}">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--space-8);align-items:start">
+        <div>
+          <sc-if value="{{ needsClass }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-bottom:var(--space-8)">
+            <h2 style="font-size:24px;font-weight:400;margin:0 0 var(--space-2)" data-i18n="cls.h">What do you want to drive?</h2>
+            <p style="font-size:15px;margin:0 0 var(--space-4);color:color-mix(in srgb,var(--color-text) 65%,transparent)" data-i18n="cls.body">Your date of birth decides which categories are open. The rest stay listed with the date they open.</p>
+            <sc-for list="{{ vclasses }}" as="c" hint-placeholder-count="4">
+              <sc-if value="{{ c.ok }}" hint-placeholder-val="{{ true }}">
+              <div onClick="{{ c.pick }}" style="display:grid;grid-template-columns:20px 1fr auto;gap:var(--space-3);align-items:center;padding:var(--space-3) 0;border-bottom:1px solid var(--color-divider);cursor:pointer">
+                <span style="width:16px;height:16px;border-radius:50%;border:1.5px solid var(--color-divider);display:grid;place-items:center"><sc-if value="{{ c.sel }}" hint-placeholder-val="{{ false }}"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-accent)"></span></sc-if></span>
+                <span>
+                  <span style="display:block;font-size:16.5px">{{ c.name }}</span>
+                  <span style="display:block;font-size:13px;color:color-mix(in srgb,var(--color-text) 58%,transparent)">{{ c.sub }}</span>
+                </span>
+                <span style="font-size:12px;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--color-text) 55%,transparent)">{{ c.code }}</span>
+              </div>
+              </sc-if>
+              <sc-if value="{{ c.locked }}" hint-placeholder-val="{{ false }}">
+              <div style="display:grid;grid-template-columns:20px 1fr auto;gap:var(--space-3);align-items:center;padding:var(--space-3) 0;border-bottom:1px solid var(--color-divider);opacity:.42">
+                <span style="width:16px;height:16px;border-radius:50%;border:1.5px solid var(--color-divider)"></span>
+                <span>
+                  <span style="display:block;font-size:16.5px">{{ c.name }}</span>
+                  <span style="display:block;font-size:13px">{{ c.sub }}</span>
+                </span>
+                <span class="tag tag-neutral" style="font-variant-numeric:tabular-nums">{{ c.lockNote }}</span>
+              </div>
+              </sc-if>
+            </sc-for>
+          </div>
+          </sc-if>
+
+          <h2 style="font-size:24px;font-weight:400;margin:0 0 var(--space-2)">{{ slot.h }}</h2>
+          <p style="font-size:15px;margin:0 0 var(--space-4);color:color-mix(in srgb,var(--color-text) 65%,transparent)">{{ slot.body }}</p>
+          <sc-for list="{{ rtos }}" as="r" hint-placeholder-count="3">
+            <div onClick="{{ r.pick }}" style="display:grid;grid-template-columns:20px 1fr auto auto;gap:var(--space-3);align-items:center;padding:var(--space-3) 0;border-bottom:1px solid var(--color-divider);cursor:pointer">
+              <span style="width:16px;height:16px;border-radius:50%;border:1.5px solid var(--color-divider);display:grid;place-items:center"><sc-if value="{{ r.sel }}" hint-placeholder-val="{{ false }}"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-accent)"></span></sc-if></span>
+              <span>
+                <span style="display:block;font-size:16.5px">{{ r.name }}</span>
+                <span style="display:block;font-size:13px;color:color-mix(in srgb,var(--color-text) 58%,transparent)">{{ r.addr }}</span>
+              </span>
+              <span style="font-size:12px;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--color-text) 55%,transparent);min-width:64px;text-align:right">{{ r.code }}</span>
+              <span style="font-size:14px;font-variant-numeric:tabular-nums;min-width:72px;text-align:right">{{ r.dist }}</span>
+            </div>
+          </sc-for>
+
+          <sc-if value="{{ hasRto }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:var(--space-8)">
+            <h3 style="font-size:21px;font-weight:400;margin:0 0 var(--space-3)" data-i18n="slot.pick">Pick a time</h3>
+            <div style="display:flex;gap:var(--space-2);margin-bottom:var(--space-4);flex-wrap:wrap">
+              <sc-for list="{{ days }}" as="d" hint-placeholder-count="5">
+                <div onClick="{{ d.pick }}" style="position:relative;cursor:pointer;border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:9px 14px;text-align:center">
+                  <span style="display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 55%,transparent)">{{ d.dow }}</span>
+                  <span style="display:block;font-size:16px;font-variant-numeric:tabular-nums">{{ d.date }}</span>
+                  <span style="display:block;font-size:11px;color:color-mix(in srgb,var(--color-text) 50%,transparent)">{{ d.free }}</span>
+                  <sc-if value="{{ d.sel }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:-1px;border:2px solid var(--color-accent);border-radius:var(--radius-md);pointer-events:none"></span></sc-if>
+                </div>
+              </sc-for>
+            </div>
+            <sc-if value="{{ hasDay }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;gap:var(--space-2);flex-wrap:wrap">
+              <sc-for list="{{ times }}" as="t" hint-placeholder-count="6">
+                <div onClick="{{ t.pick }}" style="position:relative;cursor:pointer;border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:8px 14px;font-size:14.5px;font-variant-numeric:tabular-nums">{{ t.label }}<sc-if value="{{ t.sel }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:-1px;border:2px solid var(--color-accent);border-radius:var(--radius-md);pointer-events:none"></span></sc-if></div>
+              </sc-for>
+            </div>
+            </sc-if>
+          </div>
+          </sc-if>
+
+          <button class="btn btn-primary" onClick="{{ next }}" disabled="{{ slotDisabled }}" style="margin-top:var(--space-8);font-size:15px;padding:11px 22px" data-i18n="slot.cta">Continue to review</button>
+        </div>
+        <aside style="border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:var(--space-4)">
+          <p style="margin:0 0 var(--space-3);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent-700)" data-i18n="slot.chosen">Your choices</p>
+          <sc-for list="{{ chosen }}" as="c" hint-placeholder-count="3">
+            <div style="padding:9px 0;border-top:1px solid var(--color-divider);font-size:14px">
+              <span style="display:block;color:color-mix(in srgb,var(--color-text) 58%,transparent);font-size:12px">{{ c.k }}</span>
+              <span style="display:block;font-variant-numeric:tabular-nums">{{ c.v }}</span>
+            </div>
+          </sc-for>
+        </aside>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ st3renew }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:720px">
+        <h2 style="font-size:26px;font-weight:400;margin:0 0 var(--space-3)">{{ renew.h }}</h2>
+        <p style="font-size:16.5px;line-height:1.7;margin:0 0 var(--space-6);color:color-mix(in srgb,var(--color-text) 76%,transparent)">{{ renew.body }}</p>
+        <table class="table" style="margin-bottom:var(--space-6)">
+          <tbody>
+            <sc-for list="{{ renew.rows }}" as="r" hint-placeholder-count="4">
+              <tr><th style="width:210px;vertical-align:top">{{ r.k }}</th><td style="font-size:15.5px">{{ r.v }}</td></tr>
+            </sc-for>
+          </tbody>
+        </table>
+        <p style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 55%,transparent);margin:0 0 var(--space-3)" data-i18n="renew.deliv">How should the card reach you?</p>
+        <div style="display:flex;flex-direction:column;gap:var(--space-2);margin-bottom:var(--space-6)">
+          <sc-for list="{{ deliveries }}" as="d" hint-placeholder-count="2">
+            <div onClick="{{ d.pick }}" style="position:relative;display:grid;grid-template-columns:20px 1fr auto;gap:var(--space-3);align-items:center;padding:var(--space-3);border:1px solid var(--color-divider);border-radius:var(--radius-md);cursor:pointer">
+              <span style="width:16px;height:16px;border-radius:50%;border:1.5px solid var(--color-divider);display:grid;place-items:center"><sc-if value="{{ d.sel }}" hint-placeholder-val="{{ false }}"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-accent)"></span></sc-if></span>
+              <span>
+                <span style="display:block;font-size:16px">{{ d.name }}</span>
+                <span style="display:block;font-size:13px;color:color-mix(in srgb,var(--color-text) 58%,transparent)">{{ d.sub }}</span>
+              </span>
+              <span style="font-size:14px;font-variant-numeric:tabular-nums">{{ d.cost }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="border:1px solid var(--color-accent-300);border-radius:var(--radius-md);padding:var(--space-4);margin-bottom:var(--space-6)">
+          <p style="margin:0;font-size:15px;line-height:1.7">{{ renew.notice }}</p>
+        </div>
+        <button class="btn btn-primary" onClick="{{ next }}" style="font-size:15px;padding:11px 22px" data-i18n="slot.cta">Continue to review</button>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ st3rc }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:720px">
+        <h2 style="font-size:26px;font-weight:400;margin:0 0 var(--space-3)" data-i18n="rc.h">The vehicle and the buyer</h2>
+        <p style="font-size:16.5px;line-height:1.7;margin:0 0 var(--space-6);color:color-mix(in srgb,var(--color-text) 76%,transparent)" data-i18n="rc.body">Enter the registration number. We read the record, check whether a loan is still open, and ask the buyer to confirm with their own Aadhaar.</p>
+        <div style="display:flex;gap:var(--space-3);align-items:flex-end;margin-bottom:var(--space-6)">
+          <div class="field" style="width:300px">
+            <label data-i18n="rc.reg">Registration number</label>
+            <input class="input" type="text" value="{{ rcNo }}" onChange="{{ setRcNo }}" placeholder="MH 31 BQ 4417" style="font-size:19px;letter-spacing:.06em;min-height:48px;text-transform:uppercase">
+          </div>
+          <button class="btn btn-secondary" onClick="{{ findRc }}" data-i18n="rc.look">Look up</button>
+        </div>
+        <sc-if value="{{ rcFound }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <table class="table" style="margin-bottom:var(--space-6)">
+            <tbody>
+              <sc-for list="{{ rcRows }}" as="r" hint-placeholder-count="5">
+                <tr><th style="width:210px;vertical-align:top">{{ r.k }}</th><td style="font-size:15.5px">{{ r.v }}</td></tr>
+              </sc-for>
+            </tbody>
+          </table>
+          <div class="field" style="max-width:330px;margin-bottom:var(--space-4)">
+            <label data-i18n="rc.buyer">Buyer's Aadhaar number</label>
+            <input class="input" type="text" value="{{ buyerAadhaar }}" onChange="{{ setBuyer }}" placeholder="xxxx xxxx 7712" style="font-size:17px;letter-spacing:.08em">
+          </div>
+          <button class="btn btn-secondary" onClick="{{ verifyBuyer }}" disabled="{{ buyerDisabled }}" style="margin-bottom:var(--space-6)" data-i18n="rc.send">Send the buyer a confirmation request</button>
+          <sc-if value="{{ buyerVerified }}" hint-placeholder-val="{{ false }}">
+          <div style="border:1px solid var(--color-accent-300);border-radius:var(--radius-md);padding:var(--space-4);margin-bottom:var(--space-6)">
+            <p style="margin:0 0 4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent-700)" data-i18n="rc.okTitle">Buyer confirmed</p>
+            <p style="margin:0;font-size:15px;line-height:1.7">{{ rcBuyerLine }}</p>
+          </div>
+          </sc-if>
+          <button class="btn btn-primary" onClick="{{ next }}" disabled="{{ rcDisabled }}" style="font-size:15px;padding:11px 22px" data-i18n="slot.cta">Continue to review</button>
+        </div>
+        </sc-if>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ st3challan }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:800px">
+        <h2 style="font-size:26px;font-weight:400;margin:0 0 var(--space-3)">{{ challanHead }}</h2>
+        <p style="font-size:16.5px;line-height:1.7;margin:0 0 var(--space-6);color:color-mix(in srgb,var(--color-text) 76%,transparent)">{{ challanSub }}</p>
+        <sc-if value="{{ hasChallans }}" hint-placeholder-val="{{ true }}">
+        <div>
+          <sc-for list="{{ challans }}" as="c" hint-placeholder-count="2">
+            <div onClick="{{ c.toggle }}" style="display:grid;grid-template-columns:20px 1fr auto;gap:var(--space-3);align-items:start;padding:var(--space-4) 0;border-bottom:1px solid var(--color-divider);cursor:pointer">
+              <span style="width:16px;height:16px;border-radius:2px;border:1.5px solid var(--color-divider);margin-top:4px;display:grid;place-items:center;font-size:11px;color:var(--color-accent)"><sc-if value="{{ c.sel }}" hint-placeholder-val="{{ true }}">✓</sc-if></span>
+              <span>
+                <span style="display:block;font-size:17px;font-family:var(--font-heading)">{{ c.offence }}</span>
+                <span style="display:block;font-size:13.5px;color:color-mix(in srgb,var(--color-text) 58%,transparent)">{{ c.detail }}</span>
+                <span style="display:block;font-size:12.5px;color:var(--color-accent-700);margin-top:4px">{{ c.evidence }}</span>
+              </span>
+              <span style="font-size:17px;font-variant-numeric:tabular-nums">{{ c.amt }}</span>
+            </div>
+          </sc-for>
+          <div style="display:flex;justify-content:space-between;padding:var(--space-4) 0;font-size:18px">
+            <span data-i18n="ch.total">Selected</span>
+            <span style="font-variant-numeric:tabular-nums">{{ challanTotal }}</span>
+          </div>
+          <button class="btn btn-primary" onClick="{{ next }}" disabled="{{ challanDisabled }}" style="font-size:15px;padding:11px 22px" data-i18n="ch.pay">Continue to payment</button>
+        </div>
+        </sc-if>
+        <sc-if value="{{ noChallans }}" hint-placeholder-val="{{ false }}">
+        <div style="border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:var(--space-6);text-align:center">
+          <p style="font-family:var(--font-heading);font-size:24px;margin:0 0 var(--space-2)" data-i18n="ch.noneT">Nothing outstanding</p>
+          <p style="margin:0 0 var(--space-4);font-size:15px;color:color-mix(in srgb,var(--color-text) 65%,transparent)" data-i18n="ch.noneB">No fine is recorded against this number today. If you were stopped in the last two days, the notice may not be uploaded yet.</p>
+          <button class="btn btn-secondary" onClick="{{ back }}" data-i18n="ch.another">Check another number</button>
+        </div>
+        </sc-if>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ st3fancy }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:820px">
+        <h2 style="font-size:26px;font-weight:400;margin:0 0 var(--space-3)" data-i18n="fn.h">What is free in the current series</h2>
+        <p style="font-size:16.5px;line-height:1.7;margin:0 0 var(--space-6);color:color-mix(in srgb,var(--color-text) 76%,transparent)">{{ fancySub }}</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));border-top:1px solid var(--color-divider);border-left:1px solid var(--color-divider)">
+          <sc-for list="{{ fancyNums }}" as="f" hint-placeholder-count="6">
+            <sc-if value="{{ f.free }}" hint-placeholder-val="{{ true }}">
+            <div onClick="{{ f.pick }}" style="position:relative;cursor:pointer;padding:var(--space-4);border-right:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider)">
+              <span style="display:block;font-family:var(--font-heading);font-size:26px;font-variant-numeric:tabular-nums">{{ f.num }}</span>
+              <span style="display:block;font-size:13px;color:color-mix(in srgb,var(--color-text) 58%,transparent);margin-bottom:6px">{{ f.series }}</span>
+              <span style="display:block;font-size:15px;font-variant-numeric:tabular-nums">{{ f.price }}</span>
+              <sc-if value="{{ f.sel }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:0;border:2px solid var(--color-accent);pointer-events:none"></span></sc-if>
+            </div>
+            </sc-if>
+            <sc-if value="{{ f.taken }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:var(--space-4);border-right:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider);opacity:.4">
+              <span style="display:block;font-family:var(--font-heading);font-size:26px;font-variant-numeric:tabular-nums;text-decoration:line-through">{{ f.num }}</span>
+              <span style="display:block;font-size:13px">{{ f.series }}</span>
+              <span style="display:block;font-size:13px;margin-top:6px" data-i18n="fn.taken">Already reserved</span>
+            </div>
+            </sc-if>
+          </sc-for>
+        </div>
+        <button class="btn btn-primary" onClick="{{ next }}" disabled="{{ fancyDisabled }}" style="margin-top:var(--space-6);font-size:15px;padding:11px 22px" data-i18n="slot.cta">Continue to review</button>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ st4 }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <sc-if value="{{ notPaid }}" hint-placeholder-val="{{ true }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--space-8);align-items:start">
+          <div>
+            <h2 style="font-size:26px;font-weight:400;margin:0 0 var(--space-3)" data-i18n="rev.h">Check this, then pay</h2>
+            <p style="font-size:16px;line-height:1.7;margin:0 0 var(--space-6);color:color-mix(in srgb,var(--color-text) 76%,transparent)" data-i18n="rev.body">Everything below is already recorded. There is no form left to fill.</p>
+            <table class="table" style="margin-bottom:var(--space-6)">
+              <tbody>
+                <sc-for list="{{ reviewRows }}" as="r" hint-placeholder-count="6">
+                  <tr><th style="width:210px;vertical-align:top">{{ r.k }}</th><td style="font-size:15.5px">{{ r.v }}</td></tr>
+                </sc-for>
+              </tbody>
+            </table>
+            <sc-if value="{{ needsDecl }}" hint-placeholder-val="{{ true }}">
+            <div style="border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:var(--space-4);margin-bottom:var(--space-6)">
+              <p style="margin:0 0 var(--space-2);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 55%,transparent)" data-i18n="rev.formT">Form 1, declaration of physical fitness</p>
+              <p style="margin:0 0 var(--space-3);font-size:14.5px;line-height:1.7" data-i18n="rev.formB">I declare that I am not suffering from night blindness, epilepsy, or any other condition that would make it unsafe for me to drive. This declaration used to be a separate screen and a separate signature.</p>
+              <label class="radio" style="align-items:flex-start;gap:11px">
+                <input type="checkbox" checked="{{ declared }}" onChange="{{ toggleDecl }}" style="position:absolute;opacity:0;width:0;height:0">
+                <span class="dot" style="border-radius:2px;margin-top:3px"></span>
+                <span style="font-size:14.5px" data-i18n="rev.formC">I agree to this declaration</span>
+              </label>
+            </div>
+            </sc-if>
+            <p style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 55%,transparent);margin:0 0 var(--space-3)" data-i18n="rev.payT">How would you like to pay?</p>
+            <div style="display:flex;gap:var(--space-2);margin-bottom:var(--space-6);flex-wrap:wrap">
+              <sc-for list="{{ payMethods }}" as="p" hint-placeholder-count="3">
+                <div onClick="{{ p.pick }}" style="position:relative;cursor:pointer;border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:10px 18px;font-size:14.5px">{{ p.name }}<sc-if value="{{ p.sel }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:-1px;border:2px solid var(--color-accent);border-radius:var(--radius-md);pointer-events:none"></span></sc-if></div>
+              </sc-for>
+            </div>
+            <button class="btn btn-primary" onClick="{{ pay }}" disabled="{{ payDisabled }}" style="font-size:15px;padding:12px 24px">{{ payLabel }}</button>
+          </div>
+          <aside style="border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:var(--space-4)">
+            <p style="margin:0 0 var(--space-2);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent-700)" data-i18n="rev.feeT">What you are paying for</p>
+            <sc-for list="{{ feeLines }}" as="f" hint-placeholder-count="3">
+              <div style="display:flex;justify-content:space-between;gap:var(--space-3);padding:9px 0;border-top:1px solid var(--color-divider);font-size:14px">
+                <span>
+                  <span style="display:block">{{ f.k }}</span>
+                  <span style="display:block;font-size:12px;color:color-mix(in srgb,var(--color-text) 55%,transparent)">{{ f.s }}</span>
+                </span>
+                <span style="font-variant-numeric:tabular-nums;white-space:nowrap">{{ f.v }}</span>
+              </div>
+            </sc-for>
+            <div style="display:flex;justify-content:space-between;padding:var(--space-3) 0 0;margin-top:var(--space-2);border-top:1px solid var(--color-text);font-size:19px">
+              <span data-i18n="rev.total">Total</span>
+              <span style="font-variant-numeric:tabular-nums">{{ payTotal }}</span>
+            </div>
+            <p style="font-size:12.5px;line-height:1.6;margin:var(--space-4) 0 0;color:color-mix(in srgb,var(--color-text) 55%,transparent)" data-i18n="rev.refund">Your appointment is already held. If payment fails, the slot stays reserved for thirty minutes.</p>
+          </aside>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ paid }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:760px">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:var(--space-4)">
+            <span style="width:26px;height:26px;border-radius:50%;border:1px solid var(--color-accent-600);color:var(--color-accent-700);display:grid;place-items:center;font-size:14px">✓</span>
+            <h2 style="font-size:30px;font-weight:400;margin:0">{{ confirm.h }}</h2>
+          </div>
+          <p style="font-size:16.5px;line-height:1.7;margin:0 0 var(--space-6);color:color-mix(in srgb,var(--color-text) 76%,transparent)">{{ confirm.body }}</p>
+          <table class="table" style="margin-bottom:var(--space-6)">
+            <tbody>
+              <sc-for list="{{ confirm.rows }}" as="r" hint-placeholder-count="4">
+                <tr><th style="width:210px;vertical-align:top">{{ r.k }}</th><td style="font-size:15.5px">{{ r.v }}</td></tr>
+              </sc-for>
+            </tbody>
+          </table>
+          <p style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 55%,transparent);margin:0 0 var(--space-2);padding-bottom:var(--space-2);border-bottom:1px solid var(--color-divider)" data-i18n="conf.next">What happens next</p>
+          <sc-for list="{{ confirm.steps }}" as="s" hint-placeholder-count="3">
+            <div style="display:grid;grid-template-columns:28px 1fr;gap:var(--space-3);padding:var(--space-3) 0;border-bottom:1px solid var(--color-divider)">
+              <span style="font-size:12px;font-variant-numeric:tabular-nums;color:var(--color-accent);padding-top:3px">{{ s.n }}</span>
+              <span>
+                <span style="display:block;font-size:16px">{{ s.t }}</span>
+                <span style="display:block;font-size:13.5px;color:color-mix(in srgb,var(--color-text) 58%,transparent)">{{ s.s }}</span>
+              </span>
+            </div>
+          </sc-for>
+          <div style="display:flex;gap:var(--space-3);margin-top:var(--space-6);flex-wrap:wrap">
+            <button class="btn btn-primary" onClick="{{ goDash }}" data-i18n="conf.track">Track this application</button>
+            <button class="btn btn-secondary" onClick="{{ goHome }}" data-i18n="conf.more">Back to all services</button>
+          </div>
+        </div>
+        </sc-if>
+      </div>
+      </sc-if>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ isStub }}" hint-placeholder-val="{{ false }}">
+    <section data-screen-label="Not built" style="max-width:720px;margin:0 auto;padding:var(--space-8) var(--space-6) 80px">
+      <p style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent-700);margin:0 0 var(--space-3)" data-i18n="stub.kicker">Out of scope for this prototype</p>
+      <h1 style="font-size:38px;font-weight:400;margin:0 0 var(--space-4)">{{ stubName }}</h1>
+      <p style="font-size:17px;line-height:1.7;margin:0 0 var(--space-4)" data-i18n="stub.body">This service is listed and grouped exactly as it would be in the real portal, but the application flow behind it was not built. We chose to finish a small number of journeys properly instead of leaving twenty eight half done.</p>
+      <div style="border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:var(--space-4);margin-bottom:var(--space-6)">
+        <p style="margin:0 0 var(--space-2);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 55%,transparent)" data-i18n="stub.wouldTitle">If it were built, it would use the same four steps</p>
+        <p style="margin:0;font-size:15px;font-variant-numeric:tabular-nums">{{ stubSpine }}</p>
+      </div>
+      <div style="display:flex;gap:var(--space-3)">
+        <button class="btn btn-primary" onClick="{{ goHome }}" data-i18n="stub.cta">See what is built</button>
+        <button class="btn btn-secondary" onClick="{{ goLimits }}" data-i18n="stub.cta2">Read the limitations page</button>
+      </div>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ isDash }}" hint-placeholder-val="{{ false }}">
+    <section data-screen-label="My Parivahan" style="max-width:1060px;margin:0 auto;padding:var(--space-8) var(--space-6) 80px">
+      <p style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent-700);margin:0 0 var(--space-2)" data-i18n="dash.kicker">My Parivahan</p>
+      <h1 style="font-size:40px;font-weight:400;margin:0 0 var(--space-2);letter-spacing:-.02em">{{ dash.name }}</h1>
+      <p style="font-size:15.5px;margin:0 0 var(--space-8);color:color-mix(in srgb,var(--color-text) 65%,transparent);font-variant-numeric:tabular-nums">{{ dash.sub }}</p>
+
+      <sc-if value="{{ dash.alert }}" hint-placeholder-val="{{ false }}">
+      <div style="border:1px solid var(--color-accent-300);border-radius:var(--radius-md);padding:var(--space-4);margin-bottom:var(--space-8);display:flex;align-items:center;gap:var(--space-4)">
+        <div style="flex:1">
+          <p style="margin:0 0 3px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent-700)" data-i18n="dash.alertT">Needs attention</p>
+          <p style="margin:0;font-size:16.5px">{{ dash.alertBody }}</p>
+        </div>
+        <button class="btn btn-primary" onClick="{{ dash.alertAction }}">{{ dash.alertCta }}</button>
+      </div>
+      </sc-if>
+
+      <p style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 55%,transparent);margin:0 0 var(--space-2);padding-bottom:var(--space-2);border-bottom:1px solid var(--color-divider)" data-i18n="dash.apps">Applications</p>
+      <sc-if value="{{ dash.hasApps }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <sc-for list="{{ dash.apps }}" as="a" hint-placeholder-count="2">
+          <div style="display:grid;grid-template-columns:1fr auto auto;gap:var(--space-4);align-items:center;padding:var(--space-4) 0;border-bottom:1px solid var(--color-divider)">
+            <div>
+              <p style="font-family:var(--font-heading);font-size:20px;margin:0 0 3px">{{ a.title }}</p>
+              <p style="font-size:13px;margin:0;color:color-mix(in srgb,var(--color-text) 58%,transparent);font-variant-numeric:tabular-nums">{{ a.when }}</p>
+            </div>
+            <span class="tag tag-accent">{{ a.status }}</span>
+            <span style="font-size:13px;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--color-text) 55%,transparent);min-width:150px;text-align:right">{{ a.id }}</span>
+          </div>
+        </sc-for>
+      </div>
+      </sc-if>
+      <sc-if value="{{ dash.noApps }}" hint-placeholder-val="{{ true }}">
+      <div style="padding:var(--space-8) 0;text-align:center;border-bottom:1px solid var(--color-divider)">
+        <p style="font-family:var(--font-heading);font-size:23px;margin:0 0 var(--space-2)" data-i18n="dash.emptyT">Nothing in progress</p>
+        <p style="margin:0 0 var(--space-4);font-size:15px;color:color-mix(in srgb,var(--color-text) 62%,transparent)" data-i18n="dash.emptyB">When you apply for something, it appears here with the next thing you need to do and the date it is expected by.</p>
+        <button class="btn btn-secondary" onClick="{{ goHome }}" data-i18n="dash.emptyCta">Browse services</button>
+      </div>
+      </sc-if>
+
+      <p style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 55%,transparent);margin:var(--space-8) 0 var(--space-2);padding-bottom:var(--space-2);border-bottom:1px solid var(--color-divider)" data-i18n="dash.docs">My documents</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--space-4);margin-top:var(--space-4)">
+        <sc-for list="{{ dash.docs }}" as="d" hint-placeholder-count="3">
+          <div class="card" style="min-height:150px">
+            <span class="card-kicker">{{ d.kind }}</span>
+            <span class="card-title" style="font-size:19px">{{ d.title }}</span>
+            <span style="font-size:13px;color:color-mix(in srgb,var(--color-text) 60%,transparent);flex:1;font-variant-numeric:tabular-nums">{{ d.detail }}</span>
+            <span style="font-size:12px;color:var(--color-accent-700);border-top:1px solid var(--color-divider);padding-top:var(--space-2)">{{ d.state }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <p style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 55%,transparent);margin:var(--space-8) 0 var(--space-2);padding-bottom:var(--space-2);border-bottom:1px solid var(--color-divider)" data-i18n="dash.veh">My vehicles</p>
+      <sc-if value="{{ dash.hasVeh }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <sc-for list="{{ dash.vehicles }}" as="v" hint-placeholder-count="1">
+          <div style="display:grid;grid-template-columns:1fr auto auto;gap:var(--space-4);align-items:center;padding:var(--space-4) 0;border-bottom:1px solid var(--color-divider)">
+            <div>
+              <p style="font-family:var(--font-heading);font-size:20px;margin:0 0 3px;letter-spacing:.04em">{{ v.no }}</p>
+              <p style="font-size:13px;margin:0;color:color-mix(in srgb,var(--color-text) 58%,transparent)">{{ v.model }}</p>
+            </div>
+            <span style="font-size:13px;font-variant-numeric:tabular-nums">{{ v.insurance }}</span>
+            <span style="font-size:13px;font-variant-numeric:tabular-nums;min-width:150px;text-align:right">{{ v.fines }}</span>
+          </div>
+        </sc-for>
+      </div>
+      </sc-if>
+      <sc-if value="{{ dash.noVeh }}" hint-placeholder-val="{{ true }}">
+      <p style="padding:var(--space-6) 0;margin:0;font-size:15px;color:color-mix(in srgb,var(--color-text) 60%,transparent);border-bottom:1px solid var(--color-divider)" data-i18n="dash.noVehB">No vehicle is registered to your Aadhaar number. Anything you buy and register will appear here on its own.</p>
+      </sc-if>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ isLimits }}" hint-placeholder-val="{{ false }}">
+    <section data-screen-label="Limitations" style="max-width:760px;margin:0 auto;padding:var(--space-8) var(--space-6) 80px">
+      <p style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent-700);margin:0 0 var(--space-3)" data-i18n="lim.kicker">Read this before you judge it</p>
+      <h1 style="font-size:42px;font-weight:400;margin:0 0 var(--space-4);letter-spacing:-.02em" data-i18n="lim.h1">What is not built</h1>
+      <p style="font-size:17.5px;line-height:1.75;margin:0 0 var(--space-6);text-align:justify" data-i18n="lim.lede">This is a prototype made in four days by two students. We would rather tell you exactly where it stops than let you find out by clicking. Nothing here touches a live government system, and no real record was read or written at any point.</p>
+      <div style="border-top:1px solid var(--color-divider)">
+        <sc-for list="{{ limits }}" as="l" hint-placeholder-count="6">
+          <div style="display:grid;grid-template-columns:34px 1fr;gap:var(--space-3);padding:var(--space-4) 0;border-bottom:1px solid var(--color-divider)">
+            <span style="font-size:12px;font-variant-numeric:tabular-nums;color:var(--color-accent);padding-top:4px">{{ l.n }}</span>
+            <span>
+              <span style="display:block;font-family:var(--font-heading);font-size:21px;margin-bottom:4px">{{ l.t }}</span>
+              <span style="display:block;font-size:15px;line-height:1.7;color:color-mix(in srgb,var(--color-text) 72%,transparent)">{{ l.s }}</span>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+      <h2 style="font-size:26px;font-weight:400;margin:var(--space-8) 0 var(--space-3)" data-i18n="lim.h2">What we would build next</h2>
+      <p style="font-size:16px;line-height:1.75;margin:0 0 var(--space-4);text-align:justify" data-i18n="lim.next">In order: the remaining twenty services on the same four step spine, then the office side of the same journeys, because a citizen queue is only as short as the clerk queue behind it. After that, offline capture on a low end phone, since most first licences in India are applied for on a borrowed handset with an unreliable connection.</p>
+      <div style="display:flex;gap:var(--space-3);margin-top:var(--space-6)">
+        <button class="btn btn-primary" onClick="{{ goHome }}" data-i18n="lim.cta">Back to the prototype</button>
+        <button class="btn btn-secondary" onClick="{{ goAbout }}" data-i18n="lim.cta2">How this was built</button>
+      </div>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ isAbout }}" hint-placeholder-val="{{ false }}">
+    <section data-screen-label="How this was built" style="max-width:760px;margin:0 auto;padding:var(--space-8) var(--space-6) 80px">
+      <p style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent-700);margin:0 0 var(--space-3)" data-i18n="ab.kicker">Build What Moves India</p>
+      <h1 style="font-size:42px;font-weight:400;margin:0 0 var(--space-4);letter-spacing:-.02em" data-i18n="ab.h1">How this was built</h1>
+      <p style="font-size:17.5px;line-height:1.75;margin:0 0 var(--space-6);text-align:justify" data-i18n="ab.lede">We started by applying for a learner licence on the real portal and writing down every screen. There were ten, and six of them asked for something the government already knew. The redesign is mostly subtraction.</p>
+      <div style="border-top:1px solid var(--color-divider);margin-bottom:var(--space-8)">
+        <sc-for list="{{ about }}" as="a" hint-placeholder-count="4">
+          <div style="display:grid;grid-template-columns:34px 1fr;gap:var(--space-3);padding:var(--space-4) 0;border-bottom:1px solid var(--color-divider)">
+            <span style="font-size:12px;font-variant-numeric:tabular-nums;color:var(--color-accent);padding-top:4px">{{ a.n }}</span>
+            <span>
+              <span style="display:block;font-family:var(--font-heading);font-size:21px;margin-bottom:4px">{{ a.t }}</span>
+              <span style="display:block;font-size:15px;line-height:1.7;color:color-mix(in srgb,var(--color-text) 72%,transparent)">{{ a.s }}</span>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+      <figure style="margin:0 0 var(--space-8)">
+        <div class="plate" style="height:340px"><image-slot id="pv-recon" shape="rect" fit="contain" placeholder="Drop the recon screenshot: the learner licence flow on the portal today"></image-slot></div>
+        <figcaption style="font-size:11.5px;margin-top:6px">Screenshot placeholder. Drop your own recon capture here.</figcaption>
+      </figure>
+      <h2 style="font-size:26px;font-weight:400;margin:0 0 var(--space-3)" data-i18n="ab.h2">Ten screens, then four</h2>
+      <table class="table" style="margin-bottom:var(--space-8)">
+        <thead><tr><th data-i18n="ab.col1">The portal today</th><th data-i18n="ab.col2">This prototype</th></tr></thead>
+        <tbody>
+          <sc-for list="{{ compare }}" as="c" hint-placeholder-count="10">
+            <tr><td style="font-size:14.5px;color:color-mix(in srgb,var(--color-text) 68%,transparent)">{{ c.old }}</td><td style="font-size:14.5px">{{ c.newer }}</td></tr>
+          </sc-for>
+        </tbody>
+      </table>
+      <h2 style="font-size:26px;font-weight:400;margin:0 0 var(--space-3)" data-i18n="ab.h3">Data and privacy</h2>
+      <p style="font-size:16px;line-height:1.75;margin:0 0 var(--space-6);text-align:justify" data-i18n="ab.data">Every name, address, licence number, fine and appointment in this prototype was invented by us. The eKYC step is a simulation: it accepts any six digits and returns a fixed record. No Aadhaar number is collected, stored or transmitted, and nothing is written to any government system.</p>
+      <button class="btn btn-primary" onClick="{{ goHome }}" data-i18n="ab.cta">Back to the prototype</button>
+    </section>
+    </sc-if>
+
+  </main>
+
+  <footer style="border-top:1px solid var(--color-divider);background:var(--color-surface);margin-top:var(--space-8)">
+    <div style="max-width:1180px;margin:0 auto;padding:var(--space-8) var(--space-6) var(--space-6);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:var(--space-6)">
+      <div>
+        <p style="font-family:var(--font-heading);font-size:22px;margin:0 0 var(--space-2)">Parivahan</p>
+        <p style="font-size:13px;line-height:1.6;margin:0;color:color-mix(in srgb,var(--color-text) 62%,transparent)" data-i18n="foot.about">A student redesign of the national road transport portal, built for the Build What Moves India competition. All records, fees and offices shown here are mock data.</p>
+      </div>
+      <div>
+        <p style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 var(--space-2);color:color-mix(in srgb,var(--color-text) 55%,transparent)" data-i18n="foot.c1">Services</p>
+        <p style="font-size:13.5px;margin:0 0 5px;cursor:pointer" onClick="{{ goHome }}" data-i18n="foot.l1">All services</p>
+        <p style="font-size:13.5px;margin:0 0 5px;cursor:pointer" onClick="{{ goDash }}" data-i18n="foot.l2">Track an application</p>
+        <p style="font-size:13.5px;margin:0;cursor:pointer" onClick="{{ goLocker }}" data-i18n="foot.l3">My documents</p>
+      </div>
+      <div>
+        <p style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 var(--space-2);color:color-mix(in srgb,var(--color-text) 55%,transparent)" data-i18n="foot.c2">About this build</p>
+        <p style="font-size:13.5px;margin:0 0 5px;cursor:pointer" onClick="{{ goAbout }}" data-i18n="foot.l4">How this was built</p>
+        <p style="font-size:13.5px;margin:0 0 5px;cursor:pointer" onClick="{{ goLimits }}" data-i18n="foot.l5">What is not built</p>
+        <p style="font-size:13.5px;margin:0;cursor:pointer" onClick="{{ goAbout }}" data-i18n="foot.l6">Data and privacy</p>
+      </div>
+      <div>
+        <p style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 var(--space-2);color:color-mix(in srgb,var(--color-text) 55%,transparent)" data-i18n="foot.c3">Accessibility</p>
+        <p style="font-size:13.5px;margin:0 0 5px" data-i18n="foot.l7">Text size controls, top of page</p>
+        <p style="font-size:13.5px;margin:0 0 5px" data-i18n="foot.l8">English and हिंदी</p>
+        <p style="font-size:13.5px;margin:0" data-i18n="foot.l9">Keyboard navigable</p>
+      </div>
+    </div>
+    <div style="border-top:1px solid var(--color-divider)">
+      <div style="max-width:1180px;margin:0 auto;padding:var(--space-3) var(--space-6);display:flex;gap:var(--space-4);font-size:12px;color:color-mix(in srgb,var(--color-text) 55%,transparent);font-variant-numeric:tabular-nums">
+        <span data-i18n="foot.updated">Prototype last updated 25 August 2026</span>
+        <span style="margin-left:auto" data-i18n="foot.copy">Not affiliated with the Ministry of Road Transport and Highways</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = {
+    lang: 'en', persona: 'aarav', zoom: 1,
+    route: 'home', groupId: null, svcId: null, step: 1, query: '',
+    dob: '2009-03-12',
+    ekyc: 'idle', otp: '', consent: false,
+    vclass: null, rto: null, slotDay: null, slotTime: null,
+    delivery: 'post', addrChoice: 'aadhaar',
+    rcNo: '', rcFound: false, buyerAadhaar: '', buyerVerified: false,
+    chVehicle: '', chFound: false, chPicked: [],
+    fancyPick: null,
+    payMethod: 'upi', paid: false, appId: null,
+    apps: []
+  };
+
+  TODAY = new Date(2026, 7, 25);
+
+  PEOPLE = {
+    aarav: {
+      name: 'Aarav Kulkarni', dob: '2009-03-12', gender: 'Male',
+      addr: '12 Shivaji Nagar, Pune, Maharashtra 411005',
+      city: 'Pune', st: 'Maharashtra', mobile: '+91 98xxxxx210', aadhaar: 'xxxx xxxx 4821',
+      guardian: 'Meera Kulkarni', holdsLL: false, holdsDL: false,
+      dl: null, dlExp: null, vehicles: [],
+      rtos: [
+        { name: 'Pune, Sangamwadi', code: 'MH-12', km: 3.2, addr: 'Sangamwadi Road, Pune' },
+        { name: 'Pimpri Chinchwad', code: 'MH-14', km: 14.8, addr: 'Akurdi, Pimpri Chinchwad' },
+        { name: 'Baramati', code: 'MH-42', km: 98.4, addr: 'MIDC Road, Baramati' }
+      ],
+      apps: []
+    },
+    sushila: {
+      name: 'Sushila Deshpande', dob: '1964-07-04', gender: 'Female',
+      addr: '7 Ramdaspeth, Nagpur, Maharashtra 440010',
+      city: 'Nagpur', st: 'Maharashtra', mobile: '+91 94xxxxx117', aadhaar: 'xxxx xxxx 3390',
+      guardian: null, holdsLL: true, holdsDL: true,
+      dl: 'MH-31 20040012345', dlExp: '30 September 2026',
+      vehicles: [{ no: 'MH 31 BQ 4417', model: 'Maruti Alto 800', year: 2014 }],
+      rtos: [
+        { name: 'Nagpur East', code: 'MH-49', km: 4.1, addr: 'Wardha Road, Nagpur' },
+        { name: 'Nagpur City', code: 'MH-31', km: 9.6, addr: 'Civil Lines, Nagpur' },
+        { name: 'Wardha', code: 'MH-32', km: 76.5, addr: 'Station Road, Wardha' }
+      ],
+      apps: [{ id: 'PV-2026-084417', svc: 'challan', title: 'Two pending challans', status: 'Action needed', when: 'Raised 2 August 2026' }]
+    }
+  };
+
+  GROUPS = [
+    { id: 1, t: ['I want to drive', 'मुझे गाड़ी चलानी है'], s: ['Learner licence, driving licence, adding a vehicle class, renewals and duplicates.', 'लर्नर लाइसेंस, ड्राइविंग लाइसेंस, नया वाहन वर्ग, नवीनीकरण और डुप्लिकेट।'] },
+    { id: 2, t: ['I bought or sold a vehicle', 'मैंने वाहन खरीदा या बेचा है'], s: ['Transfer of ownership, first registration, no objection certificates, loan closure.', 'स्वामित्व हस्तांतरण, पहला पंजीकरण, अनापत्ति प्रमाण पत्र, ऋण समाप्ति।'] },
+    { id: 3, t: ['I need to pay something', 'मुझे भुगतान करना है'], s: ['Traffic fines, road tax, and fees on an application already in progress.', 'यातायात जुर्माना, सड़क कर, और चालू आवेदन की फीस।'] },
+    { id: 4, t: ['I lost a document', 'मेरा दस्तावेज़ खो गया है'], s: ['Duplicate licence or registration certificate, and certified extracts of your record.', 'डुप्लिकेट लाइसेंस या पंजीकरण प्रमाण पत्र, और प्रमाणित विवरण।'] },
+    { id: 5, t: ['My details changed', 'मेरी जानकारी बदल गई है'], s: ['A new address, a new name after marriage, a new mobile number.', 'नया पता, विवाह के बाद नया नाम, नया मोबाइल नंबर।'] },
+    { id: 6, t: ['I drive for work', 'मैं काम के लिए गाड़ी चलाता हूँ'], s: ['Transport licence endorsements, permits, fitness certificates and badges.', 'परिवहन लाइसेंस, परमिट, फिटनेस प्रमाण पत्र और बैज।'] },
+    { id: 7, t: ['I want a particular number', 'मुझे कोई खास नंबर चाहिए'], s: ['Reserve a choice registration number, or carry your old number to a new vehicle.', 'पसंदीदा पंजीकरण नंबर आरक्षित करें, या पुराना नंबर नए वाहन पर रखें।'] },
+    { id: 8, t: ['Something is wrong', 'कुछ गड़बड़ है'], s: ['A mistake on your record, an appeal against a fine, a complaint about an office.', 'रिकॉर्ड में गलती, जुर्माने के विरुद्ध अपील, कार्यालय की शिकायत।'] }
+  ];
+
+  SVC = [
+    { id: 'll', g: 1, kind: 'll', minAge: 16, fee: 200, time: 'Same day', built: true,
+      n: ["Learner's licence", 'लर्नर लाइसेंस'], d: ['Your first licence. Aadhaar verified, test taken at home or at the office.', 'आपका पहला लाइसेंस। आधार से सत्यापित।'], note: ['Available from 16 for a 50cc two wheeler, 18 for a car', '16 वर्ष से उपलब्ध'] },
+    { id: 'dl', g: 1, kind: 'dl', minAge: 18, fee: 700, time: '7 days', built: true, needsLL: true,
+      n: ['Driving licence', 'ड्राइविंग लाइसेंस'], d: ['The permanent licence, after you have held a learner licence for 30 days.', 'लर्नर लाइसेंस के 30 दिन बाद स्थायी लाइसेंस।'], note: ['Driving test at the office', 'कार्यालय में ड्राइविंग टेस्ट'] },
+    { id: 'addclass', g: 1, kind: 'dl', minAge: 18, fee: 500, time: '7 days', built: true, needsDL: true,
+      n: ['Add a vehicle class', 'नया वाहन वर्ग जोड़ें'], d: ['Put another category on the licence you already hold.', 'मौजूदा लाइसेंस में नई श्रेणी जोड़ें।'], note: ['', ''] },
+    { id: 'renew', g: 1, kind: 'renew', minAge: 18, fee: 400, time: '15 days', built: true, needsDL: true,
+      n: ['Renew my licence', 'लाइसेंस नवीनीकरण'], d: ['Extend a licence that is expiring or has recently expired.', 'समाप्त हो रहे लाइसेंस का नवीनीकरण।'], note: ['', ''] },
+    { id: 'dupdl', g: 1, kind: 'renew', minAge: 18, fee: 400, time: '15 days', built: true, needsDL: true,
+      n: ['Duplicate licence', 'डुप्लिकेट लाइसेंस'], d: ['A replacement card if yours was lost or damaged.', 'खोए या क्षतिग्रस्त कार्ड का प्रतिस्थापन।'], note: ['', ''] },
+    { id: 'iddp', g: 1, kind: 'stub', minAge: 18, fee: 1000, time: '10 days', built: false,
+      n: ['International driving permit', 'अंतरराष्ट्रीय ड्राइविंग परमिट'], d: ['A permit to drive abroad, valid for one year.', 'विदेश में गाड़ी चलाने का परमिट।'], note: ['', ''] },
+
+    { id: 'rc', g: 2, kind: 'rc', minAge: 18, fee: 500, time: '21 days', built: true,
+      n: ['Transfer a vehicle to a new owner', 'वाहन का स्वामित्व हस्तांतरण'], d: ['Both sides confirm with Aadhaar. No visit if the loan is closed.', 'दोनों पक्ष आधार से पुष्टि करते हैं।'], note: ['Seller starts, buyer confirms', 'विक्रेता शुरू करता है'] },
+    { id: 'newreg', g: 2, kind: 'stub', minAge: 18, fee: 1500, time: '14 days', built: false,
+      n: ['Register a new vehicle', 'नया वाहन पंजीकरण'], d: ['First registration of a vehicle bought from a dealer.', 'डीलर से खरीदे वाहन का पहला पंजीकरण।'], note: ['', ''] },
+    { id: 'noc', g: 2, kind: 'stub', minAge: 18, fee: 200, time: '10 days', built: false,
+      n: ['No objection certificate', 'अनापत्ति प्रमाण पत्र'], d: ['Needed before moving a vehicle to another state.', 'दूसरे राज्य में वाहन ले जाने के लिए।'], note: ['', ''] },
+    { id: 'hypo', g: 2, kind: 'stub', minAge: 18, fee: 300, time: '7 days', built: false,
+      n: ['Close a vehicle loan on the record', 'वाहन ऋण समाप्ति दर्ज करें'], d: ['Remove the financier from the registration certificate.', 'पंजीकरण से वित्तपोषक हटाएं।'], note: ['', ''] },
+
+    { id: 'challan', g: 3, kind: 'challan', minAge: 0, fee: 0, time: 'Instant', built: true,
+      n: ['Pay a traffic fine', 'यातायात जुर्माना भुगतान'], d: ['Look up fines on a vehicle or a licence and pay them together.', 'वाहन या लाइसेंस पर जुर्माना देखें और भुगतान करें।'], note: ['No Aadhaar needed to look up', 'देखने के लिए आधार आवश्यक नहीं'] },
+    { id: 'roadtax', g: 3, kind: 'stub', minAge: 18, fee: 0, time: 'Instant', built: false,
+      n: ['Pay road tax', 'सड़क कर भुगतान'], d: ['Quarterly or lifetime tax on a registered vehicle.', 'पंजीकृत वाहन पर कर।'], note: ['', ''] },
+    { id: 'feepay', g: 3, kind: 'stub', minAge: 0, fee: 0, time: 'Instant', built: false,
+      n: ['Pay a pending application fee', 'लंबित आवेदन शुल्क'], d: ['Settle a fee left unpaid on an application in progress.', 'चालू आवेदन का बकाया शुल्क।'], note: ['', ''] },
+
+    { id: 'dupdl2', g: 4, kind: 'renew', minAge: 18, fee: 400, time: '15 days', built: true, needsDL: true,
+      n: ['Duplicate driving licence', 'डुप्लिकेट ड्राइविंग लाइसेंस'], d: ['Replace a lost or damaged licence card.', 'खोया लाइसेंस बदलें।'], note: ['', ''] },
+    { id: 'duprc', g: 4, kind: 'stub', minAge: 18, fee: 500, time: '21 days', built: false,
+      n: ['Duplicate registration certificate', 'डुप्लिकेट पंजीकरण प्रमाण पत्र'], d: ['Replace a lost vehicle registration certificate.', 'खोया पंजीकरण प्रमाण पत्र बदलें।'], note: ['', ''] },
+    { id: 'extract', g: 4, kind: 'stub', minAge: 0, fee: 100, time: '3 days', built: false,
+      n: ['Certified extract of my record', 'प्रमाणित रिकॉर्ड विवरण'], d: ['An official copy of your licence or vehicle history.', 'आपके रिकॉर्ड की अधिकृत प्रति।'], note: ['', ''] },
+
+    { id: 'addr', g: 5, kind: 'renew', minAge: 18, fee: 400, time: '15 days', built: true, needsDL: true,
+      n: ['Change my address', 'पता बदलें'], d: ['Update the address on your licence from your Aadhaar record.', 'आधार से लाइसेंस का पता अपडेट करें।'], note: ['No proof to upload', 'कोई प्रमाण अपलोड नहीं'] },
+    { id: 'namechg', g: 5, kind: 'stub', minAge: 18, fee: 400, time: '21 days', built: false,
+      n: ['Change my name', 'नाम बदलें'], d: ['After marriage, a gazette notification or a court order.', 'विवाह या न्यायालय आदेश के बाद।'], note: ['', ''] },
+    { id: 'mobile', g: 5, kind: 'stub', minAge: 0, fee: 0, time: 'Instant', built: false,
+      n: ['Update my mobile number', 'मोबाइल नंबर अपडेट करें'], d: ['The number that receives every message about your applications.', 'आवेदन संदेशों के लिए नंबर।'], note: ['', ''] },
+
+    { id: 'permit', g: 6, kind: 'stub', minAge: 20, fee: 2500, time: '30 days', built: false,
+      n: ['Goods or passenger permit', 'माल या यात्री परमिट'], d: ['State and national permits for commercial vehicles.', 'व्यावसायिक वाहनों के परमिट।'], note: ['', ''] },
+    { id: 'fitness', g: 6, kind: 'stub', minAge: 18, fee: 600, time: '7 days', built: false,
+      n: ['Fitness certificate', 'फिटनेस प्रमाण पत्र'], d: ['The periodic inspection every commercial vehicle needs.', 'व्यावसायिक वाहन की जांच।'], note: ['', ''] },
+    { id: 'transp', g: 6, kind: 'stub', minAge: 20, fee: 700, time: '15 days', built: false,
+      n: ['Transport endorsement on my licence', 'परिवहन अनुमोदन'], d: ['Adds heavy or passenger categories to a driving licence.', 'भारी या यात्री श्रेणी जोड़ें।'], note: ['', ''] },
+    { id: 'badge', g: 6, kind: 'stub', minAge: 20, fee: 200, time: '10 days', built: false,
+      n: ['Conductor licence or driver badge', 'कंडक्टर लाइसेंस या बैज'], d: ['Required to work on a public service vehicle.', 'सार्वजनिक वाहन पर काम के लिए।'], note: ['', ''] },
+
+    { id: 'fancy', g: 7, kind: 'fancy', minAge: 18, fee: 1000, time: '3 days', built: true,
+      n: ['Reserve a choice number', 'पसंदीदा नंबर आरक्षित करें'], d: ['See what is free in the current series and reserve it before you buy the vehicle.', 'वर्तमान श्रृंखला में उपलब्ध नंबर देखें।'], note: ['Reserve price plus application fee', 'आरक्षित मूल्य और शुल्क'] },
+    { id: 'retain', g: 7, kind: 'stub', minAge: 18, fee: 1000, time: '7 days', built: false,
+      n: ['Carry my number to a new vehicle', 'पुराना नंबर नए वाहन पर'], d: ['Keep a registration number when you change vehicles.', 'वाहन बदलने पर नंबर रखें।'], note: ['', ''] },
+
+    { id: 'grievance', g: 8, kind: 'stub', minAge: 0, fee: 0, time: '15 days', built: false,
+      n: ['Report a mistake on my record', 'रिकॉर्ड में गलती की सूचना'], d: ['A wrong date of birth, a wrong address, a licence that is not yours.', 'गलत जन्मतिथि या पता।'], note: ['', ''] },
+    { id: 'appeal', g: 8, kind: 'stub', minAge: 0, fee: 0, time: '30 days', built: false,
+      n: ['Appeal against a fine', 'जुर्माने के विरुद्ध अपील'], d: ['Contest a challan you believe was issued wrongly.', 'गलत चालान को चुनौती दें।'], note: ['', ''] },
+    { id: 'complaint', g: 8, kind: 'stub', minAge: 0, fee: 0, time: '21 days', built: false,
+      n: ['Complain about an office or an agent', 'कार्यालय या एजेंट की शिकायत'], d: ['Report a demand for money or a refusal to accept a valid application.', 'रिश्वत या आवेदन अस्वीकृति की शिकायत।'], note: ['', ''] }
+  ];
+
+  HI = {
+    'top.gov': 'बिल्ड व्हाट मूव्स इंडिया के लिए प्रस्तुत अवधारणा प्रोटोटाइप। यह भारत सरकार की आधिकारिक सेवा नहीं है।',
+    'top.size': 'अक्षर आकार',
+    'brand.sub': 'सड़क परिवहन और राजमार्ग मंत्रालय',
+    'nav.mine': 'मेरा परिवहन', 'nav.apply': 'सेवा के लिए आवेदन', 'nav.services': 'सभी सेवाएं',
+    'nav.status': 'आवेदन की स्थिति', 'nav.docs': 'मेरे दस्तावेज़', 'nav.limits': 'क्या नहीं बना है', 'nav.about': 'यह कैसे बना',
+    'demo.tag': 'डेमो',
+    'demo.as': 'एक नमूना नागरिक के रूप में साइन इन। दूसरे व्यक्ति के लिए पोर्टल कैसा व्यवहार करता है, देखने के लिए बदलें।',
+    'home.kicker': 'नागरिक सेवाएं',
+    'home.h1': 'आपको आज क्या करना है?',
+    'home.lede': 'सेवाएं उस काम के अनुसार समूहित हैं जिसके लिए आप आए हैं, न कि उस विभाग के अनुसार जो उन्हें चलाता है। जन्मतिथि एक बार दर्ज करें और सूची केवल वही दिखाएगी जिसके लिए आप आज पात्र हैं।',
+    'home.stat1': '28 सेवाएं', 'home.stat2': '8 समूह', 'home.stat3': 'आवेदन पूरा करने के लिए 4 स्क्रीन',
+    'home.filterTitle': 'मैं किसके लिए पात्र हूं',
+    'home.dobLabel': 'जन्म तिथि',
+    'home.groups': 'वह वाक्य चुनें जो आप पर लागू होता है',
+    'home.pending': 'आपकी प्रतीक्षा में', 'home.pendingCta': 'मेरा परिवहन खोलें',
+    'pillar.1t': 'उद्देश्य के अनुसार समूह', 'pillar.1b': 'सारथी और वाहन के विभाजन की जगह नागरिक के शब्दों में आठ वाक्य।',
+    'pillar.2t': 'आयु के अनुसार सूची', 'pillar.2b': 'एक जन्मतिथि पूरी सूची बदल देती है। बंद सेवाएं दिखती रहती हैं, उनके खुलने की तारीख के साथ।',
+    'pillar.3t': 'आधार का पूरा उपयोग', 'pillar.3b': 'नाम, जन्मतिथि, पता और फोटो सत्यापित रूप में आते हैं। तीन अपलोड उनके साथ खत्म हो जाते हैं।',
+    'pillar.4t': 'भुगतान से पहले समय', 'pillar.4b': 'पैसे मांगने से पहले आप निकटतम कार्यालय और वास्तविक समय देख लेते हैं।',
+    'group.services': 'इस समूह की सेवाएं',
+    'back.all': 'सभी सेवाओं पर वापस',
+    'stub.kicker': 'इस प्रोटोटाइप के दायरे से बाहर',
+    'stub.body': 'यह सेवा वैसे ही सूचीबद्ध और समूहित है जैसी असली पोर्टल में होगी, लेकिन इसके पीछे का आवेदन प्रवाह नहीं बनाया गया। हमने अट्ठाईस अधूरी सेवाओं की जगह कुछ यात्राएं पूरी करना चुना।',
+    'stub.wouldTitle': 'अगर बनी होती, तो वही चार चरण होते',
+    'stub.cta': 'जो बना है वह देखें', 'stub.cta2': 'सीमाओं का पृष्ठ पढ़ें',
+    'foot.about': 'राष्ट्रीय सड़क परिवहन पोर्टल का एक छात्र पुनःडिज़ाइन, बिल्ड व्हाट मूव्स इंडिया के लिए बनाया गया। यहां दिखाए सभी रिकॉर्ड, शुल्क और कार्यालय काल्पनिक हैं।',
+    'foot.c1': 'सेवाएं', 'foot.l1': 'सभी सेवाएं', 'foot.l2': 'आवेदन की स्थिति', 'foot.l3': 'मेरे दस्तावेज़',
+    'foot.c2': 'इस निर्माण के बारे में', 'foot.l4': 'यह कैसे बना', 'foot.l5': 'क्या नहीं बना है', 'foot.l6': 'डेटा और गोपनीयता',
+    'foot.c3': 'सुगम्यता', 'foot.l7': 'अक्षर आकार नियंत्रण, पृष्ठ के शीर्ष पर', 'foot.l8': 'अंग्रेज़ी और हिंदी', 'foot.l9': 'कीबोर्ड से चलाया जा सकता है',
+    'foot.updated': 'प्रोटोटाइप 25 अगस्त 2026 को अद्यतन', 'foot.copy': 'सड़क परिवहन और राजमार्ग मंत्रालय से संबद्ध नहीं'
+  };
+
+  componentDidMount() { this.paint(); }
+  componentDidUpdate(p, s) {
+    this.paint();
+    if (s && (s.route !== this.state.route || s.step !== this.state.step)) {
+      window.scrollTo(0, 0);
+      const el = this.mainEl;
+      if (el) { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = 'rise .26s ease-out'; }
+    }
+  }
+
+  paint() {
+    const root = this.rootEl;
+    if (!root) return;
+    root.style.zoom = this.state.zoom;
+    const hi = this.state.lang === 'hi';
+    root.style.fontFamily = hi ? '"Tiro Devanagari Hindi", Lora, serif' : '';
+    root.querySelectorAll('[data-i18n]').forEach(n => {
+      const k = n.getAttribute('data-i18n');
+      if (!n.dataset.en) n.dataset.en = n.textContent;
+      const v = hi ? (this.HI[k] || n.dataset.en) : n.dataset.en;
+      if (n.textContent !== v) n.textContent = v;
+    });
+  }
+
+  L(pair) { return this.state.lang === 'hi' ? (pair[1] || pair[0]) : pair[0]; }
+  get me() { return this.PEOPLE[this.state.persona]; }
+  get age() {
+    const d = new Date(this.state.dob), t = this.TODAY;
+    let a = t.getFullYear() - d.getFullYear();
+    const m = t.getMonth() - d.getMonth();
+    if (m < 0 || (m === 0 && t.getDate() < d.getDate())) a--;
+    return a;
+  }
+  fmtDate(d) {
+    const M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    return d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear();
+  }
+  unlock(minAge) {
+    const d = new Date(this.state.dob);
+    return this.fmtDate(new Date(d.getFullYear() + minAge, d.getMonth(), d.getDate()));
+  }
+  inr(n) { return '\u20b9' + Number(n).toLocaleString('en-IN'); }
+
+  svcState(s) {
+    const me = this.me;
+    if (this.age < s.minAge) return { ok: false, why: 'Opens ' + this.unlock(s.minAge) };
+    if (s.needsDL && !me.holdsDL) return { ok: false, why: 'Needs a driving licence' };
+    if (s.needsLL && !me.holdsLL && !me.holdsDL) return { ok: false, why: 'Needs a learner licence held 30 days' };
+    return { ok: true, why: '' };
+  }
+
+  openSvc = (s) => {
+    if (!s.built) { this.setState({ route: 'stub', svcId: s.id }); return; }
+    this.setState({
+      route: 'flow', svcId: s.id, step: 1,
+      ekyc: 'idle', otp: '', consent: false, vclass: null, rto: null, slotDay: null, slotTime: null,
+      rcNo: '', rcFound: false, buyerAadhaar: '', buyerVerified: false,
+      chVehicle: '', chFound: false, chPicked: [], fancyPick: null, paid: false, appId: null
+    });
+  };
+
+  decorate(s) {
+    const st = this.svcState(s);
+    return {
+      id: s.id, name: this.L(s.n), desc: this.L(s.d), note: this.L(s.note || ['', '']),
+      feeLabel: s.fee ? this.inr(s.fee) : 'Varies', time: s.time,
+      groupName: this.L((this.GROUPS.find(g => g.id === s.g) || { t: ['', ''] }).t),
+      eligible: st.ok, locked: !st.ok, lockNote: st.why,
+      open: () => this.openSvc(s)
+    };
+  }
+
+  VCLASSES = [
+    { code: 'MC 50CC', name: 'Two wheeler without gear, up to 50cc', sub: 'Mopeds and small scooters', minAge: 16 },
+    { code: 'MCWOG', name: 'Motorcycle without gear', sub: 'Any engine size, automatic', minAge: 18 },
+    { code: 'MCWG', name: 'Motorcycle with gear', sub: 'Geared motorcycles', minAge: 18 },
+    { code: 'LMV', name: 'Light motor vehicle', sub: 'Cars, jeeps and vans up to 7500 kg', minAge: 18 },
+    { code: 'TRANS', name: 'Transport vehicle', sub: 'Goods and passenger vehicles for hire', minAge: 20 }
+  ];
+
+  DAYS = [
+    { id: 'd1', dow: 'Thu', date: '27 Aug', free: '6 free' },
+    { id: 'd2', dow: 'Fri', date: '28 Aug', free: '2 free' },
+    { id: 'd3', dow: 'Mon', date: '31 Aug', free: '8 free' },
+    { id: 'd4', dow: 'Tue', date: '1 Sep', free: '8 free' },
+    { id: 'd5', dow: 'Wed', date: '2 Sep', free: '5 free' }
+  ];
+  TIMES = ['09:30', '10:15', '11:00', '11:45', '14:30', '15:15'];
+
+  CHALLANS = [
+    { id: 'c1', offence: 'Parking in a no parking zone', detail: 'Sitabuldi, Nagpur. 2 August 2026, 4:12 pm', evidence: 'Photograph on record, camera NG-114', amt: 500 },
+    { id: 'c2', offence: 'Crossing on a red signal', detail: 'Wardha Road junction, Nagpur. 11 July 2026, 8:47 pm', evidence: 'Photograph on record, camera NG-042', amt: 1000 }
+  ];
+
+  FANCY = [
+    { num: '0001', price: 300000, free: false },
+    { num: '0009', price: 100000, free: true },
+    { num: '0786', price: 100000, free: true },
+    { num: '1111', price: 50000, free: true },
+    { num: '7777', price: 40000, free: false },
+    { num: '9999', price: 40000, free: true }
+  ];
+
+  next = () => this.setState(p => ({ step: Math.min(4, p.step + 1) }));
+  toggleConsent = () => this.setState(p => ({ consent: !p.consent }));
+  sendOtp = () => this.setState({ ekyc: 'otp' });
+  resendOtp = () => this.setState({ otp: '' });
+  setOtp = e => this.setState({ otp: e.target.value.replace(/\D/g, '').slice(0, 6) });
+  verifyOtp = () => this.setState({ ekyc: 'done' });
+  toggleDecl = () => this.setState(p => ({ declared: !p.declared }));
+  setChVehicle = e => this.setState({ chVehicle: e.target.value.toUpperCase(), chFound: false });
+  findChallans = () => this.setState(p => ({ chFound: true, step: 3, chPicked: this.matchChallan(p.chVehicle) ? this.CHALLANS.map(c => c.id) : [] }));
+  setRcNo = e => this.setState({ rcNo: e.target.value.toUpperCase(), rcFound: false, buyerVerified: false });
+  findRc = () => this.setState({ rcFound: true });
+  setBuyer = e => this.setState({ buyerAadhaar: e.target.value, buyerVerified: false });
+  verifyBuyer = () => this.setState({ buyerVerified: true });
+
+  matchChallan(v) { return (v || '').replace(/\s/g, '').toUpperCase() === 'MH31BQ4417'; }
+
+  pay = () => {
+    const n = 'PV-2026-' + String(100000 + Math.floor(Math.random() * 899999));
+    const svc = this.SVC.find(x => x.id === this.state.svcId);
+    const rec = {
+      id: n, persona: this.state.persona, title: svc ? this.L(svc.n) : 'Application',
+      status: svc && svc.kind === 'challan' ? 'Paid' : 'With the office',
+      when: 'Submitted ' + this.fmtDate(this.TODAY)
+    };
+    this.setState(p => ({ paid: true, appId: n, apps: p.apps.concat(rec) }));
+  };
+
+  dashVals() {
+    const S = this.state, me = this.me;
+    const seeded = (me.apps || []).map(a => ({ id: a.id, title: a.title, status: a.status, when: a.when }));
+    const mine = S.apps.filter(a => a.persona === S.persona).map(a => ({ id: a.id, title: a.title, status: a.status, when: a.when }));
+    const apps = mine.concat(seeded);
+    const docs = me.holdsDL
+      ? [
+        { kind: 'Driving licence', title: me.dl, detail: 'Light motor vehicle, held since 2004', state: 'Expires ' + me.dlExp },
+        { kind: 'Registration certificate', title: me.vehicles[0].no, detail: me.vehicles[0].model + ', ' + me.vehicles[0].year, state: 'Valid, no loan on record' },
+        { kind: 'Insurance', title: 'Third party cover', detail: 'National Insurance, policy 44120097', state: 'Valid to 14 January 2027' }
+      ]
+      : [
+        { kind: 'Nothing issued yet', title: 'No documents', detail: 'Your first licence will appear here on its own, with no download step', state: 'Start with a learner licence' }
+      ];
+    const alert = me.holdsDL
+      ? { body: 'Your licence expires on ' + me.dlExp + ', in thirty six days. Renewal takes fifteen days and needs no visit.', cta: 'Renew now', action: () => this.openSvc(this.SVC.find(s => s.id === 'renew')) }
+      : { body: 'You are seventeen. A learner licence for a fifty cc two wheeler is open to you today, and a car licence opens on ' + this.unlock(18) + '.', cta: 'Apply for a learner licence', action: () => this.openSvc(this.SVC.find(s => s.id === 'll')) };
+    return {
+      name: me.name,
+      sub: 'Aadhaar ' + me.aadhaar + '  ·  ' + me.city + ', ' + me.st + '  ·  age ' + this.age,
+      alert: true, alertBody: alert.body, alertCta: alert.cta, alertAction: alert.action,
+      hasApps: apps.length > 0, noApps: apps.length === 0, apps,
+      docs,
+      hasVeh: (me.vehicles || []).length > 0, noVeh: (me.vehicles || []).length === 0,
+      vehicles: (me.vehicles || []).map(v => ({ no: v.no, model: v.model + ', ' + v.year, insurance: 'Insured to 14 Jan 2027', fines: 'Two fines, ' + this.inr(1500) }))
+    };
+  }
+
+  feeLinesFor(svc) {
+    const S = this.state;
+    if (!svc) return [];
+    if (svc.kind === 'll') return [{ k: 'Learner licence fee', s: 'Form 2', v: 150 }, { k: 'Learner test fee', s: 'Taken at the office', v: 50 }];
+    if (svc.kind === 'dl') return [{ k: 'Driving licence fee', s: 'Form 4', v: 200 }, { k: 'Driving test fee', s: 'At the test track', v: 300 }, { k: 'Smart card', s: 'Posted to your address', v: 200 }];
+    if (svc.kind === 'renew') return [{ k: 'Application fee', s: svc.id === 'addr' ? 'Address correction' : 'Renewal or replacement', v: 200 }, { k: 'Smart card', s: S.delivery === 'post' ? 'Speed post included' : 'Collected at the office', v: 200 }];
+    if (svc.kind === 'rc') return [{ k: 'Transfer of ownership', s: 'Light motor vehicle', v: 300 }, { k: 'Smart card', s: 'Posted to the buyer', v: 200 }];
+    if (svc.kind === 'challan') return this.CHALLANS.filter(c => S.chPicked.includes(c.id)).map(c => ({ k: c.offence, s: c.detail.split('.')[0], v: c.amt }));
+    if (svc.kind === 'fancy') {
+      const f = this.FANCY.find(x => x.num === S.fancyPick);
+      return [{ k: 'Reserve price', s: f ? 'Number ' + f.num : 'No number chosen', v: f ? f.price : 0 }, { k: 'Application fee', s: 'Non refundable', v: 1000 }];
+    }
+    return [];
+  }
+
+  flowVals(svc) {
+    const S = this.state, me = this.me, kind = svc ? svc.kind : 'll';
+    const lines = this.feeLinesFor(svc);
+    const total = lines.reduce((a, b) => a + b.v, 0);
+    const rtoList = me.rtos;
+    const rto = rtoList.find(r => r.code === S.rto) || null;
+    const day = this.DAYS.find(d => d.id === S.slotDay) || null;
+    const cls = this.VCLASSES.find(c => c.code === S.vclass) || null;
+    const over50 = this.age >= 50;
+    const introMap = {
+      ll: {
+        h: 'A learner licence, in four steps',
+        body: 'A learner licence lets you drive on public roads with a licence holder beside you. You take a short test on road signs and rules. With Aadhaar verification you can take that test from home.',
+        needs: [
+          { mark: '1', t: 'Your Aadhaar linked mobile', s: 'For the one time password' },
+          { mark: '2', t: 'Twenty minutes', s: 'The rules test has twenty questions' },
+          { mark: '3', t: this.inr(200) + ' for the fee', s: 'Paid at the last step, after your slot is held' }
+        ],
+        gone: 'Identity proof, address proof, age proof, a passport photograph, and the separate Form 1 declaration screen.',
+        cta: 'Start with Aadhaar',
+        facts: [{ k: 'Fee', v: this.inr(200) }, { k: 'Time to decision', v: 'Same day' }, { k: 'Minimum age', v: '16 years' }, { k: 'Valid for', v: '6 months' }]
+      },
+      dl: {
+        h: 'The permanent driving licence',
+        body: 'You can apply thirty days after your learner licence was issued, and within one hundred and eighty days of it. The driving test is taken at the office on a marked track.',
+        needs: [
+          { mark: '1', t: 'A learner licence held thirty days', s: 'We check this against your record' },
+          { mark: '2', t: 'The vehicle you will be tested in', s: 'Yours or the school\'s' },
+          { mark: '3', t: this.inr(700) + ' for the fee', s: 'Licence, test and the card' }
+        ],
+        gone: 'Identity proof, address proof, the learner licence photocopy, and a separate visit to book the test.',
+        cta: 'Start with Aadhaar',
+        facts: [{ k: 'Fee', v: this.inr(700) }, { k: 'Time to decision', v: '7 days' }, { k: 'Minimum age', v: '18 years' }, { k: 'Valid for', v: '20 years or to age 40' }]
+      },
+      renew: {
+        h: svc && svc.id === 'addr' ? 'Change the address on your licence' : (svc && svc.id !== 'renew' ? 'Replace your licence card' : 'Renew your licence'),
+        body: svc && svc.id === 'addr'
+          ? 'Your address is already verified in Aadhaar. We read it from there, so there is nothing to upload and no affidavit to swear.'
+          : 'Renewal is a records change, not a fresh test. Nothing about your driving is reassessed unless you are over sixty five, when a medical certificate is needed.',
+        needs: [
+          { mark: '1', t: 'Your Aadhaar linked mobile', s: 'For the one time password' },
+          { mark: '2', t: 'Your licence number', s: 'Already on your record, nothing to type' },
+          { mark: '3', t: this.inr(400) + ' for the fee', s: 'Application and the new card' }
+        ],
+        gone: 'Address proof, identity proof, a photocopy of the old licence, and the queue at the counter.',
+        cta: 'Start with Aadhaar',
+        facts: [{ k: 'Fee', v: this.inr(400) }, { k: 'Time to decision', v: '15 days' }, { k: 'Office visit', v: 'Not needed' }, { k: 'New validity', v: over50 ? '5 years' : '10 years' }]
+      },
+      rc: {
+        h: 'Transfer a vehicle to its new owner',
+        body: 'The seller starts, the buyer confirms with their own Aadhaar, and the record changes hands. Neither of you needs to visit an office if the loan on the vehicle is closed.',
+        needs: [
+          { mark: '1', t: 'The registration number', s: 'We read the rest from the record' },
+          { mark: '2', t: 'The buyer\'s Aadhaar number', s: 'They confirm on their own phone' },
+          { mark: '3', t: this.inr(500) + ' for the fee', s: 'Transfer and the new card' }
+        ],
+        gone: 'Form 29 and Form 30 in duplicate, the seller\'s signature on paper, an insurance photocopy, and a pollution certificate scan.',
+        cta: 'Verify the seller',
+        facts: [{ k: 'Fee', v: this.inr(500) }, { k: 'Time to decision', v: '21 days' }, { k: 'Office visit', v: 'Not needed' }, { k: 'Both parties', v: 'Confirm separately' }]
+      },
+      challan: {
+        h: 'Pay a traffic fine',
+        body: 'Look up a registration number and see everything outstanding against it, with the photograph that was recorded. You can pay several fines together in one payment.',
+        needs: [
+          { mark: '1', t: 'The registration number', s: 'Nothing else, no sign in' },
+          { mark: '2', t: 'A way to pay', s: 'Any UPI application, card or net banking' },
+          { mark: '3', t: 'Two minutes', s: 'The receipt is issued at once' }
+        ],
+        gone: 'Signing in, choosing a state, choosing between the challan and the court portal, and the captcha.',
+        cta: 'Look up a vehicle',
+        facts: [{ k: 'Fee', v: 'As fined' }, { k: 'Receipt', v: 'Immediate' }, { k: 'Sign in', v: 'Not needed' }, { k: 'Appeal window', v: '60 days' }]
+      },
+      fancy: {
+        h: 'Reserve a choice number',
+        body: 'Numbers in the current series are released on a fixed schedule. You can see which are free, what the reserve price is, and hold one before you take delivery of the vehicle.',
+        needs: [
+          { mark: '1', t: 'Your Aadhaar linked mobile', s: 'For the one time password' },
+          { mark: '2', t: 'The reserve price', s: 'Held for seven days once reserved' },
+          { mark: '3', t: this.inr(1000) + ' application fee', s: 'Not refundable' }
+        ],
+        gone: 'The separate auction portal, a fresh registration, and the wait for a bid result before you know the price.',
+        cta: 'Start with Aadhaar',
+        facts: [{ k: 'Application fee', v: this.inr(1000) }, { k: 'Reserve price', v: 'From ' + this.inr(40000) }, { k: 'Held for', v: '7 days' }, { k: 'Series', v: 'MH 12 EV' }]
+      }
+    };
+    const intro = introMap[kind] || introMap.ll;
+
+    const kycRows = [
+      { k: 'Name', v: me.name },
+      { k: 'Date of birth', v: this.fmtDate(new Date(S.dob)) + ' (age ' + this.age + ')' },
+      { k: 'Gender', v: me.gender },
+      { k: 'Permanent address', v: me.addr },
+      { k: 'Photograph', v: 'Returned from Aadhaar, matched' },
+      { k: 'Mobile', v: me.mobile }
+    ];
+    if (me.holdsDL) kycRows.push({ k: 'Licence on record', v: me.dl + ', valid to ' + me.dlExp });
+    if (kind === 'll' && this.age < 18) kycRows.push({ k: 'Guardian consent', v: me.guardian + ', confirmed by Aadhaar on 24 August 2026' });
+
+    const reviewRows = [{ k: 'Applicant', v: me.name }, { k: 'Service', v: svc ? this.L(svc.n) : '' }];
+    if (cls) reviewRows.push({ k: 'Vehicle class', v: cls.name + ' (' + cls.code + ')' });
+    if (rto) reviewRows.push({ k: 'Office', v: rto.name + ', ' + rto.code + ', ' + rto.km + ' km away' });
+    if (day && S.slotTime) reviewRows.push({ k: 'Appointment', v: day.dow + ' ' + day.date + ' 2026 at ' + S.slotTime });
+    if (kind === 'renew') {
+      reviewRows.push({ k: 'Licence', v: me.dl || 'On record' });
+      reviewRows.push({ k: 'Address used', v: me.addr });
+      reviewRows.push({ k: 'New validity', v: over50 ? 'Five years, to 2031' : 'Ten years, to 2036' });
+      reviewRows.push({ k: 'Card delivery', v: S.delivery === 'post' ? 'Speed post to the address above' : 'Collect at ' + rtoList[0].name });
+    }
+    if (kind === 'rc') {
+      reviewRows.push({ k: 'Vehicle', v: 'MH 31 BQ 4417, Maruti Alto 800, 2014' });
+      reviewRows.push({ k: 'Buyer', v: 'Rohit Sathe, Aadhaar confirmed 25 August 2026' });
+      reviewRows.push({ k: 'Loan on record', v: 'Closed, no financier' });
+    }
+    if (kind === 'challan') reviewRows.push({ k: 'Vehicle', v: S.chVehicle || 'MH 31 BQ 4417' });
+    if (kind === 'fancy' && S.fancyPick) reviewRows.push({ k: 'Number', v: 'MH 12 EV ' + S.fancyPick });
+    reviewRows.push({ k: 'Declaration', v: kind === 'll' || kind === 'dl' ? 'Form 1, shown below' : 'Not required for this service' });
+
+    const confirmMap = {
+      ll: { h: 'Your slot is booked and paid', body: 'You do not need to print anything. The office reads your application from your Aadhaar number when you arrive.', steps: [
+        { n: '01', t: 'Take the rules test', s: 'Twenty questions. You can take it now from home, or at the office on the day.' },
+        { n: '02', t: 'Arrive at your appointment', s: (rto ? rto.name : 'Your office') + ', ' + (day ? day.dow + ' ' + day.date : 'as booked') + ' at ' + (S.slotTime || 'the booked time') + '. Come fifteen minutes early.' },
+        { n: '03', t: 'The licence reaches your phone', s: 'Usually the same day. It appears under My documents.' }
+      ] },
+      dl: { h: 'Your driving test is booked', body: 'Bring the vehicle you will be tested in. Everything else is already on your record.', steps: [
+        { n: '01', t: 'Arrive at the test track', s: (rto ? rto.name : 'Your office') + ', ' + (day ? day.dow + ' ' + day.date : 'as booked') + ' at ' + (S.slotTime || 'the booked time') + '.' },
+        { n: '02', t: 'The result is recorded the same day', s: 'If you do not pass, you can rebook once without paying again.' },
+        { n: '03', t: 'The card is posted', s: 'Seven days to the address on your Aadhaar record.' }
+      ] },
+      renew: { h: 'Sent for approval', body: 'No visit and no appointment. You will get a message when the record is changed.', steps: [
+        { n: '01', t: 'A clerk checks the record', s: 'Usually within three working days.' },
+        { n: '02', t: 'The digital licence updates first', s: 'It appears under My documents as soon as it is approved.' },
+        { n: '03', t: 'The card follows', s: S.delivery === 'post' ? 'Speed post, five to seven days.' : 'Ready to collect in three days.' }
+      ] },
+      rc: { h: 'Transfer submitted', body: 'Both sides have confirmed. The record moves once the office completes its check.', steps: [
+        { n: '01', t: 'The buyer gets a copy of this receipt', s: 'On the mobile linked to their Aadhaar.' },
+        { n: '02', t: 'The office verifies the vehicle record', s: 'Up to twenty one days. You do not need to visit.' },
+        { n: '03', t: 'Your liability ends on approval', s: 'Any fine after that date belongs to the new owner.' }
+      ] },
+      challan: { h: 'Paid. Here is your receipt.', body: 'The fine is cleared against the vehicle immediately. Keep the reference number if you are stopped again this week.', steps: [
+        { n: '01', t: 'The record is clear', s: 'Nothing outstanding against this number now.' },
+        { n: '02', t: 'A receipt is on your phone', s: 'Also stored under My documents.' },
+        { n: '03', t: 'You can still appeal', s: 'Sixty days from the date of the notice, even after paying.' }
+      ] },
+      fancy: { h: 'Number reserved for seven days', body: 'The number is held against your Aadhaar. Register a vehicle to it within seven days or the reserve price is returned less the application fee.', steps: [
+        { n: '01', t: 'Register a vehicle to this number', s: 'Within seven days, at any office in the series area.' },
+        { n: '02', t: 'The reserve price is adjusted', s: 'It counts against your registration fee.' },
+        { n: '03', t: 'If you do not use it', s: 'The number returns to the pool and the reserve price is refunded.' }
+      ] }
+    };
+    const cf = confirmMap[kind] || confirmMap.ll;
+    const confirmRows = [
+      { k: 'Application number', v: S.appId || '' },
+      { k: 'Service', v: svc ? this.L(svc.n) : '' },
+      { k: 'Paid', v: this.inr(total) + ' by ' + ({ upi: 'UPI', card: 'card', net: 'net banking' }[S.payMethod] || 'UPI') },
+      { k: 'Raised on', v: this.fmtDate(this.TODAY) }
+    ];
+    if (rto && day) confirmRows.push({ k: 'Appointment', v: rto.name + ', ' + day.dow + ' ' + day.date + ' 2026 at ' + S.slotTime });
+
+    return {
+      st1: S.step === 1,
+      st2ekyc: S.step === 2 && kind !== 'challan',
+      st2challan: S.step === 2 && kind === 'challan',
+      st3slot: S.step === 3 && (kind === 'll' || kind === 'dl'),
+      st3renew: S.step === 3 && kind === 'renew',
+      st3rc: S.step === 3 && kind === 'rc',
+      st3challan: S.step === 3 && kind === 'challan',
+      st3fancy: S.step === 3 && kind === 'fancy',
+      st4: S.step === 4,
+      notPaid: !S.paid, paid: S.paid,
+      flowRef: S.appId ? 'Application ' + S.appId : 'No application number until you pay',
+      intro,
+      eIdle: S.ekyc === 'idle', eOtp: S.ekyc === 'otp', eDone: S.ekyc === 'done',
+      aadhaarShown: me.aadhaar,
+      consent: S.consent, otpDisabled: !S.consent,
+      otp: S.otp, verifyDisabled: S.otp.length < 6,
+      ekyc: {
+        h: kind === 'rc' ? 'Confirm you are the seller' : 'Verify once, and we stop asking',
+        body: kind === 'rc'
+          ? 'The vehicle record names you as the owner. Confirm with Aadhaar and the buyer will be asked to do the same on their own phone.'
+          : 'Instead of typing your name, date of birth and address and then proving each one, we read them from your Aadhaar record with your permission.',
+        mobileNote: 'Sent to ' + me.mobile + ', the number in your Aadhaar record.',
+        cta: kind === 'rc' ? 'Continue to the vehicle' : (kind === 'fancy' ? 'Choose a number' : 'Choose where and when')
+      },
+      kycRows,
+      needsClass: kind === 'll',
+      vclasses: this.VCLASSES.map(c => {
+        const ok = this.age >= c.minAge;
+        return { code: c.code, name: c.name, sub: c.sub, ok, locked: !ok, sel: S.vclass === c.code, lockNote: 'Opens ' + this.unlock(c.minAge), pick: () => this.setState({ vclass: c.code }) };
+      }),
+      slot: {
+        h: kind === 'dl' ? 'Where will you take the driving test?' : 'Which office, and when?',
+        body: 'Ranked by distance from the permanent address on your Aadhaar record. ' + me.city + ', ' + me.st + ' was chosen for you, so there is no state to pick.'
+      },
+      rtos: rtoList.map(r => ({ name: r.name, addr: r.addr, code: r.code, dist: r.km + ' km', sel: S.rto === r.code, pick: () => this.setState({ rto: r.code }) })),
+      hasRto: !!S.rto, hasDay: !!S.slotDay,
+      days: this.DAYS.map(d => ({ dow: d.dow, date: d.date, free: d.free, sel: S.slotDay === d.id, pick: () => this.setState({ slotDay: d.id, slotTime: null }) })),
+      times: this.TIMES.map(t => ({ label: t, sel: S.slotTime === t, pick: () => this.setState({ slotTime: t }) })),
+      slotDisabled: !(S.rto && S.slotDay && S.slotTime && (kind !== 'll' || S.vclass)),
+      chosen: [
+        { k: 'Vehicle class', v: cls ? cls.code : 'Not chosen' },
+        { k: 'Office', v: rto ? rto.name : 'Not chosen' },
+        { k: 'Appointment', v: day && S.slotTime ? day.dow + ' ' + day.date + ', ' + S.slotTime : 'Not chosen' },
+        { k: 'Fee, payable later', v: this.inr(total) }
+      ],
+      renew: {
+        h: svc && svc.id === 'addr' ? 'This is the address we will print' : 'This is what will change',
+        body: svc && svc.id === 'addr'
+          ? 'It comes from your Aadhaar record, so it is already verified. Nothing to upload.'
+          : 'Your record is read from the licence you already hold. Check it and choose how the card should reach you.',
+        rows: [
+          { k: 'Licence number', v: me.dl || 'On record' },
+          { k: 'Held since', v: '14 June 2004' },
+          { k: 'Expires', v: me.dlExp || '30 September 2026' },
+          { k: 'Address on record', v: me.addr },
+          { k: 'New validity', v: over50 ? 'Five years, because you are over fifty' : 'Ten years' }
+        ],
+        notice: over50
+          ? 'Because you are over fifty, the law renews this licence for five years rather than ten. A medical certificate is not needed until sixty five.'
+          : 'Renewal does not reassess your driving. No test, no visit, no medical certificate.'
+      },
+      deliveries: [
+        { name: 'Posted to my address', sub: 'Speed post, five to seven days', cost: 'Included', sel: S.delivery === 'post', pick: () => this.setState({ delivery: 'post' }) },
+        { name: 'Collect at the office', sub: 'Ready in three days, ' + rtoList[0].name, cost: 'Free', sel: S.delivery === 'collect', pick: () => this.setState({ delivery: 'collect' }) }
+      ],
+      rcNo: S.rcNo, rcFound: S.rcFound, buyerAadhaar: S.buyerAadhaar, buyerVerified: S.buyerVerified,
+      buyerDisabled: S.buyerAadhaar.length < 4,
+      rcDisabled: !S.buyerVerified,
+      rcRows: [
+        { k: 'Registration', v: 'MH 31 BQ 4417' },
+        { k: 'Vehicle', v: 'Maruti Alto 800, petrol, 2014' },
+        { k: 'Registered owner', v: me.name + ', matches your Aadhaar' },
+        { k: 'Loan on record', v: 'Closed on 8 March 2019, no financier' },
+        { k: 'Insurance', v: 'Valid to 14 January 2027' },
+        { k: 'Outstanding fines', v: 'Two, totalling ' + this.inr(1500) + '. These must be paid before the transfer completes.' }
+      ],
+      rcBuyerLine: 'Rohit Sathe confirmed on his own Aadhaar linked phone at 6:42 pm. He has accepted the vehicle and the fines that come with it.',
+      chVehicle: S.chVehicle,
+      chDisabled: S.chVehicle.replace(/\s/g, '').length < 6,
+      chHint: S.chVehicle.length > 0 && !this.matchChallan(S.chVehicle),
+      chHintText: 'For this demonstration, MH 31 BQ 4417 has fines recorded against it. Any other number returns an empty result, so you can see that state too.',
+      challanHead: this.matchChallan(S.chVehicle) ? 'Two fines on MH 31 BQ 4417' : 'Nothing found on ' + (S.chVehicle || 'that number'),
+      challanSub: this.matchChallan(S.chVehicle) ? 'Both were recorded by camera. The photograph on file is what the officer sees, and you can see it too.' : 'The number you entered has no notice against it today.',
+      hasChallans: this.matchChallan(S.chVehicle), noChallans: !this.matchChallan(S.chVehicle),
+      challans: this.CHALLANS.map(c => ({
+        offence: c.offence, detail: c.detail, evidence: c.evidence, amt: this.inr(c.amt),
+        sel: S.chPicked.includes(c.id),
+        toggle: () => this.setState(p => ({ chPicked: p.chPicked.includes(c.id) ? p.chPicked.filter(x => x !== c.id) : p.chPicked.concat(c.id) }))
+      })),
+      challanTotal: this.inr(total), challanDisabled: S.chPicked.length === 0,
+      fancySub: 'Series MH 12 EV, released 20 August 2026. Two of these six are already taken, which the old portal only told you after you had bid.',
+      fancyNums: this.FANCY.map(f => ({
+        num: f.num, series: 'MH 12 EV', price: this.inr(f.price),
+        free: f.free, taken: !f.free, sel: S.fancyPick === f.num,
+        pick: () => this.setState({ fancyPick: f.num })
+      })),
+      fancyDisabled: !S.fancyPick,
+      reviewRows, feeLines: lines.map(l => ({ k: l.k, s: l.s, v: this.inr(l.v) })),
+      payTotal: this.inr(total),
+      needsDecl: kind === 'll' || kind === 'dl',
+      declared: !!S.declared,
+      toggleDecl: this.toggleDecl,
+      payMethods: [
+        { name: 'UPI', sel: S.payMethod === 'upi', pick: () => this.setState({ payMethod: 'upi' }) },
+        { name: 'Debit or credit card', sel: S.payMethod === 'card', pick: () => this.setState({ payMethod: 'card' }) },
+        { name: 'Net banking', sel: S.payMethod === 'net', pick: () => this.setState({ payMethod: 'net' }) }
+      ],
+      payLabel: 'Pay ' + this.inr(total),
+      payDisabled: ((kind === 'll' || kind === 'dl') && !S.declared) || total === 0,
+      pay: this.pay,
+      confirm: { h: cf.h, body: cf.body, rows: confirmRows, steps: cf.steps },
+      next: this.next, toggleConsent: this.toggleConsent, sendOtp: this.sendOtp,
+      setOtp: this.setOtp, verifyOtp: this.verifyOtp, resendOtp: this.resendOtp,
+      setChVehicle: this.setChVehicle, findChallans: this.findChallans,
+      setRcNo: this.setRcNo, findRc: this.findRc, setBuyer: this.setBuyer, verifyBuyer: this.verifyBuyer
+    };
+  }
+
+  renderVals() {
+    const S = this.state, me = this.me;
+    const svc = this.SVC.find(x => x.id === S.svcId) || null;
+    const grp = this.GROUPS.find(g => g.id === S.groupId) || null;
+    const q = S.query.trim().toLowerCase();
+
+    const eligibleCount = this.SVC.filter(s => this.svcState(s).ok).length;
+    const lockedCount = this.SVC.length - eligibleCount;
+
+    const groups = this.GROUPS.map(g => {
+      const list = this.SVC.filter(s => s.g === g.id);
+      const open = list.filter(s => this.svcState(s).ok).length;
+      const later = list.length - open;
+      return {
+        num: String(g.id).padStart(2, '0'), title: this.L(g.t), sub: this.L(g.s),
+        meta: later ? open + ' available, ' + later + ' later' : open + ' available',
+        open: () => this.setState({ route: 'group', groupId: g.id, query: '' })
+      };
+    });
+
+    const results = q ? this.SVC.filter(s => (s.n[0] + ' ' + s.n[1] + ' ' + s.d[0]).toLowerCase().includes(q)).map(s => this.decorate(s)) : [];
+
+    const crumbParts = ['Home'];
+    if (S.route === 'group' && grp) crumbParts.push(this.L(grp.t));
+    if (S.route === 'flow' && svc) { crumbParts.push(this.L((this.GROUPS.find(g => g.id === svc.g) || { t: [''] }).t)); crumbParts.push(this.L(svc.n)); }
+    if (S.route === 'stub' && svc) crumbParts.push(this.L(svc.n));
+    if (S.route === 'dash') crumbParts.push('My Parivahan');
+    if (S.route === 'limits') crumbParts.push('What is not built');
+    if (S.route === 'about') crumbParts.push('How this was built');
+
+    const railLabels = { ll: ['Service', 'Verify', 'Where and when', 'Review and pay'], dl: ['Service', 'Verify', 'Test slot', 'Review and pay'], renew: ['Service', 'Verify', 'What changes', 'Review and pay'], rc: ['Service', 'Seller', 'Buyer and vehicle', 'Review and pay'], challan: ['Service', 'Find the vehicle', 'Choose fines', 'Pay'], fancy: ['Service', 'Verify', 'Choose a number', 'Review and pay'] };
+    const rail = (railLabels[svc ? svc.kind : 'll'] || railLabels.ll).map((l, i) => ({ n: String(i + 1).padStart(2, '0'), label: l, cur: S.step === i + 1, other: S.step !== i + 1 }));
+
+    const openApps = (me.apps || []).concat(S.apps.filter(a => a.persona === S.persona));
+
+    return {
+      rootRef: el => { this.rootEl = el; },
+      mainRef: el => { this.mainEl = el; },
+      isEn: S.lang === 'en', isHi: S.lang === 'hi',
+      setEn: () => this.setState({ lang: 'en' }), setHi: () => this.setState({ lang: 'hi' }),
+      zoomUp: () => this.setState({ zoom: Math.min(1.3, +(S.zoom + 0.1).toFixed(2)) }),
+      zoomDown: () => this.setState({ zoom: Math.max(0.9, +(S.zoom - 0.1).toFixed(2)) }),
+      zoomReset: () => this.setState({ zoom: 1 }),
+      setAarav: () => this.setState({ persona: 'aarav', dob: this.PEOPLE.aarav.dob, route: 'home', query: '' }),
+      setSushila: () => this.setState({ persona: 'sushila', dob: this.PEOPLE.sushila.dob, route: 'home', query: '' }),
+      goHome: () => this.setState({ route: 'home', query: '' }),
+      goDash: () => this.setState({ route: 'dash' }),
+      goLocker: () => this.setState({ route: 'dash' }),
+      goLimits: () => this.setState({ route: 'limits' }),
+      goAbout: () => this.setState({ route: 'about' }),
+      back: () => this.setState(p => p.step > 1 ? { step: p.step - 1 } : { route: 'group', groupId: svc ? svc.g : 1 }),
+
+      isHome: S.route === 'home', isGroup: S.route === 'group', isFlow: S.route === 'flow',
+      isStub: S.route === 'stub', isDash: S.route === 'dash', isLimits: S.route === 'limits', isAbout: S.route === 'about',
+
+      crumb: crumbParts.join('  ›  '),
+      personaLine: me.name + ', ' + this.age + ', ' + me.city,
+      dob: S.dob,
+      filterSummary: 'Age ' + this.age + ' on ' + this.fmtDate(this.TODAY) + '. ' + eligibleCount + ' of ' + this.SVC.length + ' services open to you now' + (lockedCount ? ', ' + lockedCount + ' shown with the date they unlock.' : '.'),
+      query: S.query, setQuery: e => this.setState({ query: e.target.value }),
+      setDob: e => this.setState({ dob: e.target.value }),
+      hasQuery: q.length > 0, noQuery: q.length === 0,
+      resultCount: results.length + (results.length === 1 ? ' service matches' : ' services match') + ' \u201c' + S.query.trim() + '\u201d',
+      results, groups,
+      catalogueLine: eligibleCount + ' of ' + this.SVC.length + ' open to you today',
+      group: grp ? {
+        num: String(grp.id).padStart(2, '0'), title: this.L(grp.t), sub: this.L(grp.s),
+        meta: this.SVC.filter(s => s.g === grp.id).length + ' listed',
+        services: this.SVC.filter(s => s.g === grp.id).map(s => this.decorate(s))
+      } : { num: '', title: '', sub: '', meta: '', services: [] },
+      hasOpenApps: openApps.length > 0,
+      pendingLine: openApps.length ? openApps[0].title + '. ' + openApps[0].when : '',
+      flowService: svc ? this.L(svc.n) : '',
+      rail,
+      ...this.flowVals(svc),
+      dash: this.dashVals(),
+      limits: [
+        { n: '01', t: 'Six of twenty eight services are real', s: 'The learner licence, the driving licence, renewal, duplicate, address change, ownership transfer, fines and choice numbers run end to end. The other twenty are listed, grouped and age filtered, and then say plainly that the flow is not built.' },
+        { n: '02', t: 'The Aadhaar step is a simulation', s: 'Any six digits verify, and the record returned is fixed. A real integration needs a licensed eKYC gateway, consent artefacts and an audit trail that we have no right to touch.' },
+        { n: '03', t: 'Offices, slots and fees are mock', s: 'The three offices per person, their distances, the appointment grid and the fee schedule are plausible but invented. Real fees vary by state and by vehicle class.' },
+        { n: '04', t: 'Eligibility is simplified', s: 'We model age thresholds, the thirty day learner rule and the over fifty renewal term. The real rules include state variations, medical categories and disqualification history that we did not encode.' },
+        { n: '05', t: 'Nothing is saved', s: 'Reload the page and every application disappears. There is no account, no database and no payment gateway. The payment step confirms without moving money.' },
+        { n: '06', t: 'The clerk side does not exist', s: 'We designed the citizen half of eight journeys. The officer who approves them still has the interface they have today, which is the honest reason a fifteen day promise is a guess.' },
+        { n: '07', t: 'Hindi is partial', s: 'The chrome, the eight groups, the twenty eight service names and the main headings are translated. Inside the flows, some body copy and all mock records stay in English.' }
+      ],
+      about: [
+        { n: '01', t: 'We applied for a real learner licence first', s: 'Ten screens, three uploads, one payment before any appointment existed, and a state selector on a portal that already knew our address. That list became the specification.' },
+        { n: '02', t: 'The insight was a shared grammar', s: 'Every service on the portal, all two hundred of them, is one of four steps: say what you need, prove who you are, choose where and when, then review and pay. We built that spine once and pointed eight services at it.' },
+        { n: '03', t: 'The catalogue is a data file', s: 'Twenty eight services with a group, a minimum age, a prerequisite, a fee and a flow kind. The eight groups, the age filter and the search all read from that one file, so adding a service is a data change, not a screen.' },
+        { n: '04', t: 'Two people, four days', s: 'One of us owned the four flow screens and the state machine, the other owned the catalogue, the mock services and the design system. Everything visible here is on the Classical design system, so no screen needed a bespoke component.' }
+      ],
+      compare: [
+        { old: 'Pick your state and union territory', newer: 'Read from the address in your Aadhaar record' },
+        { old: 'Choose an application type from a list of forty', newer: 'Choose one of eight sentences, then a service' },
+        { old: 'Choose Aadhaar or non Aadhaar mode', newer: 'Aadhaar by default, with a stated fallback' },
+        { old: 'Fill name, date of birth, address, vehicle class', newer: 'Returned verified. Only the vehicle class is a choice' },
+        { old: 'Upload identity, address and age proof', newer: 'Removed. The record already proves all three' },
+        { old: 'Submit the Form 1 declaration on its own screen', newer: 'One line and a checkbox on the review screen' },
+        { old: 'Pay the fee', newer: 'Pay last, after the slot is held' },
+        { old: 'Book an RTO test slot, separately', newer: 'Offices ranked by distance, slots shown before payment' },
+        { old: 'Appear for the test', newer: 'Unchanged. Some things should stay in person' },
+        { old: 'Download Form 3 as a PDF', newer: 'It appears under My documents on its own' }
+      ],
+      stubName: svc ? this.L(svc.n) : '',
+      stubSpine: svc ? 'Service, verify with Aadhaar, choose where and when, review and pay. Fee ' + (svc.fee ? this.inr(svc.fee) : 'varies') + ', normally ' + svc.time.toLowerCase() + '.' : ''
+    };
+  }
+}
+
+</script>
+</body>
+</html>

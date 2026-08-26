@@ -1,0 +1,38 @@
+{
+  "series": "MH 12 EV",
+  "released": "2026-08-20",
+  "numbers": [
+    {
+      "number": "0001",
+      "reserve": 300000,
+      "available": false
+    },
+    {
+      "number": "0009",
+      "reserve": 100000,
+      "available": true
+    },
+    {
+      "number": "0786",
+      "reserve": 100000,
+      "available": true
+    },
+    {
+      "number": "1111",
+      "reserve": 50000,
+      "available": true
+    },
+    {
+      "number": "7777",
+      "reserve": 40000,
+      "available": false
+    },
+    {
+      "number": "9999",
+      "reserve": 40000,
+      "available": true
+    }
+  ],
+  "applicationFee": 1000,
+  "holdDays": 7
+}

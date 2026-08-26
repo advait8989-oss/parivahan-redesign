@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "slug": "drive",
+    "name": {
+      "en": "I want to drive",
+      "hi": "मुझे गाड़ी चलानी है"
+    },
+    "sub": {
+      "en": "Learner licence, driving licence, adding a vehicle class, renewals and duplicates.",
+      "hi": "लर्नर लाइसेंस, ड्राइविंग लाइसेंस, नया वाहन वर्ग, नवीनीकरण और डुप्लिकेट।"
+    }
+  },
+  {
+    "id": 2,
+    "slug": "vehicle",
+    "name": {
+      "en": "I bought or sold a vehicle",
+      "hi": "मैंने वाहन खरीदा या बेचा है"
+    },
+    "sub": {
+      "en": "Transfer of ownership, first registration, no objection certificates, loan closure.",
+      "hi": "स्वामित्व हस्तांतरण, पहला पंजीकरण, अनापत्ति प्रमाण पत्र, ऋण समाप्ति।"
+    }
+  },
+  {
+    "id": 3,
+    "slug": "pay",
+    "name": {
+      "en": "I need to pay something",
+      "hi": "मुझे भुगतान करना है"
+    },
+    "sub": {
+      "en": "Traffic fines, road tax, and fees on an application already in progress.",
+      "hi": "यातायात जुर्माना, सड़क कर, और चालू आवेदन की फीस।"
+    }
+  },
+  {
+    "id": 4,
+    "slug": "lost",
+    "name": {
+      "en": "I lost a document",
+      "hi": "मेरा दस्तावेज़ खो गया है"
+    },
+    "sub": {
+      "en": "Duplicate licence or registration certificate, and certified extracts of your record.",
+      "hi": "डुप्लिकेट लाइसेंस या पंजीकरण प्रमाण पत्र, और प्रमाणित विवरण।"
+    }
+  },
+  {
+    "id": 5,
+    "slug": "changed",
+    "name": {
+      "en": "My details changed",
+      "hi": "मेरी जानकारी बदल गई है"
+    },
+    "sub": {
+      "en": "A new address, a new name after marriage, a new mobile number.",
+      "hi": "नया पता, विवाह के बाद नया नाम, नया मोबाइल नंबर।"
+    }
+  },
+  {
+    "id": 6,
+    "slug": "work",
+    "name": {
+      "en": "I drive for work",
+      "hi": "मैं काम के लिए गाड़ी चलाता हूँ"
+    },
+    "sub": {
+      "en": "Transport licence endorsements, permits, fitness certificates and badges.",
+      "hi": "परिवहन लाइसेंस, परमिट, फिटनेस प्रमाण पत्र और बैज।"
+    }
+  },
+  {
+    "id": 7,
+    "slug": "number",
+    "name": {
+      "en": "I want a particular number",
+      "hi": "मुझे कोई खास नंबर चाहिए"
+    },
+    "sub": {
+      "en": "Reserve a choice registration number, or carry your old number to a new vehicle.",
+      "hi": "पसंदीदा पंजीकरण नंबर आरक्षित करें, या पुराना नंबर नए वाहन पर रखें।"
+    }
+  },
+  {
+    "id": 8,
+    "slug": "wrong",
+    "name": {
+      "en": "Something is wrong",
+      "hi": "कुछ गड़बड़ है"
+    },
+    "sub": {
+      "en": "A mistake on your record, an appeal against a fine, a complaint about an office.",
+      "hi": "रिकॉर्ड में गलती, जुर्माने के विरुद्ध अपील, कार्यालय की शिकायत।"
+    }
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "note": "Appointment grid. Free counts are shown per day before payment.",
+  "days": [
+    {
+      "id": "d1",
+      "date": "2026-08-27",
+      "dow": "Thu",
+      "label": "27 Aug",
+      "free": 6
+    },
+    {
+      "id": "d2",
+      "date": "2026-08-28",
+      "dow": "Fri",
+      "label": "28 Aug",
+      "free": 2
+    },
+    {
+      "id": "d3",
+      "date": "2026-08-31",
+      "dow": "Mon",
+      "label": "31 Aug",
+      "free": 8
+    },
+    {
+      "id": "d4",
+      "date": "2026-09-01",
+      "dow": "Tue",
+      "label": "1 Sep",
+      "free": 8
+    },
+    {
+      "id": "d5",
+      "date": "2026-09-02",
+      "dow": "Wed",
+      "label": "2 Sep",
+      "free": 5
+    }
+  ],
+  "times": [
+    "09:30",
+    "10:15",
+    "11:00",
+    "11:45",
+    "14:30",
+    "15:15"
+  ]
+}

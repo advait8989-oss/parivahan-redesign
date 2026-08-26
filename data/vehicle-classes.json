@@ -1,0 +1,32 @@
+[
+  {
+    "code": "MC 50CC",
+    "name": "Two wheeler without gear, up to 50cc",
+    "sub": "Mopeds and small scooters",
+    "minAge": 16
+  },
+  {
+    "code": "MCWOG",
+    "name": "Motorcycle without gear",
+    "sub": "Any engine size, automatic",
+    "minAge": 18
+  },
+  {
+    "code": "MCWG",
+    "name": "Motorcycle with gear",
+    "sub": "Geared motorcycles",
+    "minAge": 18
+  },
+  {
+    "code": "LMV",
+    "name": "Light motor vehicle",
+    "sub": "Cars, jeeps and vans up to 7500 kg",
+    "minAge": 18
+  },
+  {
+    "code": "TRANS",
+    "name": "Transport vehicle",
+    "sub": "Goods and passenger vehicles for hire",
+    "minAge": 20
+  }
+]

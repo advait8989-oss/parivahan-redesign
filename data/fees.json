@@ -1,0 +1,68 @@
+{
+  "note": "Mock schedule. Real fees vary by state and vehicle class.",
+  "ll": [
+    {
+      "label": "Learner licence fee",
+      "sub": "Form 2",
+      "amount": 150
+    },
+    {
+      "label": "Learner test fee",
+      "sub": "Taken at the office",
+      "amount": 50
+    }
+  ],
+  "dl": [
+    {
+      "label": "Driving licence fee",
+      "sub": "Form 4",
+      "amount": 200
+    },
+    {
+      "label": "Driving test fee",
+      "sub": "At the test track",
+      "amount": 300
+    },
+    {
+      "label": "Smart card",
+      "sub": "Posted to your address",
+      "amount": 200
+    }
+  ],
+  "renew": [
+    {
+      "label": "Application fee",
+      "sub": "Renewal or replacement",
+      "amount": 200
+    },
+    {
+      "label": "Smart card",
+      "sub": "Speed post included",
+      "amount": 200
+    }
+  ],
+  "rc": [
+    {
+      "label": "Transfer of ownership",
+      "sub": "Light motor vehicle",
+      "amount": 300
+    },
+    {
+      "label": "Smart card",
+      "sub": "Posted to the buyer",
+      "amount": 200
+    }
+  ],
+  "fancy": [
+    {
+      "label": "Reserve price",
+      "sub": "Per the series",
+      "amount": null
+    },
+    {
+      "label": "Application fee",
+      "sub": "Non refundable",
+      "amount": 1000
+    }
+  ]
+}
